@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TA1DP • Mobil Uygulamalar — Serdar Tunçel</title>
-  <meta name="description" content="TA1DP (Serdar Tunçel) tarafından geliştirilen mobil uygulamalar: Sakin Döngü: Yumurtlama Takibi, Saha Dolabı &amp; Devre Takip ve CW Master: Mors Ustası. Detaylar ve gizlilik politikaları." />
+  <meta name="description" content="TA1DP (Serdar Tunçel) tarafından geliştirilen mobil uygulamalar: Sakin Döngü: Yumurtlama Takibi, Saha Dolabı &amp; Devre Takip ve CW Master &amp; Decoder. Detaylar ve gizlilik politikaları." />
   <link rel="canonical" href="https://ta1dp.github.io/" />
   <style>
     :root {
@@ -30,7 +30,7 @@
       --sky-soft: #E0F2FE;
       --sky-border: #BAE6FD;
 
-      /* CW Master — Mors Ustası (Kehribar / SDR) */
+      /* CW Master & Decoder (Kehribar / SDR) */
       --cw-accent: #D97706;
       --cw-dark: #92400E;
       --cw-soft: #FEF3C7;
@@ -990,31 +990,31 @@
             <div class="badge-row">
               <span class="badge badge--cw">Eğitim</span>
               <span class="badge">Amatör Telsiz CW</span>
-              <span class="badge badge--status">Google Play Hazırlık / Yayın Sürecinde</span>
+              <span class="badge badge--status">Google Play • v1.5.1 (RX/TX + Canlı Dekoder)</span>
             </div>
           </div>
 
           <div class="card-title-wrap">
-            <h2 id="card-title-cw">CW Master: Mors Ustası</h2>
+            <h2 id="card-title-cw">CW Master &amp; Decoder</h2>
             <code class="pkg-code">com.ta1dp.cwmaster</code>
           </div>
 
           <p class="card-summary">
-            Amatör telsizciler için sıfırdan 35+ WPM'e bilimsel Mors (CW) dinleme ve gönderme eğitimi.
+            Amatör telsizciler için sıfırdan 35+ WPM'e bilimsel Mors (CW) dinleme/gönderme eğitimi (Koch / Farnsworth / ICR, Iambic Keyer) ve Canlı Mikrofon CW Dekoder.
           </p>
 
           <ul class="card-highlights">
             <li>
               <span class="dot dot--cw" aria-hidden="true"></span>
-              <span>Koch, Farnsworth, Wordsworth &amp; ICR ile sıfır görsel tablo; 8 aşamalı RX+TX müfredatı</span>
+              <span><strong>Canlı Mikrofon CW Dekoder:</strong> Goertzel Oto-Frekans Kilidi (350–1150 Hz), 600/650/700 Hz &amp; 400–900 Hz seçimi, %0–100 gürültü susturma (squelch), hızlı 4-işaret WPM kilidi ve 950 ms sabit taşıyıcı QRM bastırma</span>
             </li>
             <li>
               <span class="dot dot--cw" aria-hidden="true"></span>
-              <span>Iambic A/B/Ultimatic/Düz Maniple, USB-OTG HID/MIDI, QRN/QSB/QRM HF simülatörü</span>
+              <span>8 aşamalı RX Akademisi (Koch, Farnsworth, Wordsworth, ICR &amp; İşe Gidiş-Geliş modu) + Iambic A/B/Ultimatic/Düz Maniple, El Ayarı Koçu, 8-dit silme &amp; USB-OTG HID/MIDI</span>
             </li>
             <li>
               <span class="dot dot--cw" aria-hidden="true"></span>
-              <span>%100 cihaz içi istatistik &amp; QSO seyir defteri; isteğe bağlı mikrofon yalnızca RAM'de işlenir</span>
+              <span>POTA/SOTA/Ragchew/CWT QSO simülatörü, 6 dil desteği (EN/TR/DE/ES/FR/JA); %100 cihaz içi veri ve isteğe bağlı mikrofon yalnızca RAM'de işlenir</span>
             </li>
           </ul>
 
@@ -1052,7 +1052,7 @@
       <div class="footer-links">
         <a href="sakin-dongu-privacy.html">Sakin Döngü Gizlilik Politikası</a>
         <a href="privacy-policy.html">Saha Dolabı Gizlilik Politikası</a>
-        <a href="cw-master-privacy.html">CW Master Gizlilik Politikası</a>
+        <a href="cw-master-privacy.html">CW Master &amp; Decoder Gizlilik Politikası</a>
         <a href="https://ta1dp.github.io/app-ads.txt" target="_blank" rel="noopener noreferrer">app-ads.txt</a>
         <a href="mailto:sertunreklam1@gmail.com">sertunreklam1@gmail.com</a>
       </div>
@@ -1101,30 +1101,30 @@
         "cw-master": {
           id: "cw-master",
           theme: "cw",
-          title: "CW Master: Mors Ustası",
+          title: "CW Master & Decoder",
           packageName: "com.ta1dp.cwmaster",
           category: "Eğitim",
           ageRating: "Genel / 13+ Amatör Telsiz",
-          status: "Google Play Hazırlık / Yayın Sürecinde",
-          summary: "Amatör telsizciler için sıfırdan 35+ WPM'e bilimsel Mors (CW) dinleme (RX) ve gönderme (TX) eğitim uygulaması.",
+          status: "Google Play • v1.5.1 (RX/TX + Canlı Dekoder)",
+          summary: "Amatör telsizciler için sıfırdan 35+ WPM'e bilimsel Mors (CW) dinleme/gönderme eğitimi (Koch / Farnsworth / ICR, Iambic Keyer) ve Canlı Mikrofon CW Dekoder uygulaması.",
           policyUrl: "cw-master-privacy.html",
           policyLabel: "Tam Gizlilik Politikasını Oku",
           otherProjectId: "sakin-dongu",
           otherProjectLabel: "Sakin Döngü: Yumurtlama Takibi",
           features: [
-            "Sıfırdan 35+ WPM'e 8 aşamalı RX+TX müfredatı (CWops Modern, LICW QSO-Frekans ve Klasik Koch sıraları)",
-            "Görsel nokta-çizgi tablosu olmadan doğrudan kulaktan öğrenme: Koch, Farnsworth, Wordsworth, ICR & Head Copy",
+            "Canlı Mikrofon CW Dekoder sekmesi: telefon mikrofonuyla (AudioSource.MIC) harici telsiz veya osilatör dinleme, Goertzel Oto-Frekans Kilidi (350–1150 Hz), 600/650/700 Hz ön ayarları + 400–900 Hz kaydırıcı, %0–100 gürültü eşiği/susturma (squelch), hızlı 4-işaret uyarlamalı WPM kilidi ve 950 ms sabit taşıyıcı QRM bastırma",
+            "Sıfırdan 35+ WPM'e 8 aşamalı RX Akademisi (CWops Modern, LICW QSO-Frekans ve Klasik Koch sıraları), Eller Serbest İşe Gidiş-Geliş (Commute) modu, Koch, Farnsworth, Wordsworth, ICR & Head Copy",
             "Raised-Cosine 4–6 ms zarflı düşük gecikmeli CW tonu + QRN/QSB/QRM ve 50–500 Hz BPF/AGC HF bant simülasyonu",
-            "Iambic Mod A/B, Ultimatic ve Düz Maniple destekli çoklu dokunma korumalı paddle + 2 katmanlı canlı El Ayarı Koçu",
-            "USB-OTG HID (VBand/Vail), USB/BLE MIDI ve isteğe bağlı Goertzel mikrofon akustik çözücü desteği",
-            "POTA (TR-xxxx), SOTA, 4 fazlı Ragchew ve CWops CWT QSO simülatörü + cihaz içi Seyir Defteri (Logbook)"
+            "Iambic Mod A/B, Ultimatic ve Düz Maniple destekli çoklu dokunma korumalı paddle + 2 katmanlı canlı El Ayarı Koçu (Fist Coach) ve 8-dit (EEEEEEEE) hata silme",
+            "USB-OTG HID (VBand/Vail), USB/BLE MIDI harici maniple desteği, Bluetooth A2DP gecikme uyarısı ve TX Mikrofon akustik çözücü modu",
+            "POTA (TR-xxxx), SOTA, 4 fazlı Ragchew ve CWops CWT QSO simülatörü + cihaz içi Seyir Defteri (Logbook) ve 6 dilde arayüz (EN/TR/DE/ES/FR/JA)"
           ],
           privacyPoints: [
             "Hesap veya geliştirici sunucusu yoktur; çağrı işareti, ilerleme ve QSO seyir defteri yalnızca cihazda tutulur.",
-            "İsteğe bağlı RECORD_AUDIO mikrofon izni yalnızca kullanıcı açtığında RAM üzerinde anlık ton analizi yapar; ses kaydedilmez ve yüklenmez.",
-            "Gelen arama duraklatması READ_PHONE_STATE olmadan AudioFocusRequest ile çalışır; reklamlar için Google AdMob kullanılır."
+            "İsteğe bağlı RECORD_AUDIO mikrofon izni yalnızca kullanıcı özel Canlı CW Dekoder sekmesini veya TX Mikrofon modunu etkinleştirdiğinde kullanılır; ses yalnızca RAM üzerinde gerçek zamanlı analiz edilir, asla kaydedilmez, diske yazılmaz veya yüklenmez.",
+            "Gelen arama duraklatması READ_PHONE_STATE olmadan AudioFocusRequest ile çalışır; reklamlar için Google AdMob ve UMP onay yönetimi kullanılır."
           ],
-          importantNotice: "Tx ekranında Bluetooth A2DP kulaklık gecikmesi algılandığında gönderim ritmini korumak için kablolu kulaklık veya cihaz hoparlörü önerilir.",
+          importantNotice: "TX ekranında Bluetooth A2DP kulaklık gecikmesi algılandığında gönderim ritmini korumak için kablolu kulaklık veya cihaz hoparlörü önerilir.",
           permissions: [
             "INTERNET",
             "ACCESS_NETWORK_STATE",
