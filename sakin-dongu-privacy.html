@@ -8,26 +8,33 @@
   <link rel="canonical" href="https://ta1dp.github.io/sakin-dongu-privacy.html" />
   <style>
     :root {
-      --bg-canvas: #FAFAF8;
+      --bg-canvas: #FAFBF9;
       --bg-card: #FFFFFF;
-      --bg-muted: #F4F6F5;
-      --border-subtle: #E8ECEA;
-      --sage-primary: #4B7A66;
-      --sage-container: #EBF3EE;
-      --sage-border: #CFE0D6;
-      --sage-dark: #2E5243;
-      --lavender-container: #F4F1F8;
-      --lavender-dark: #473C59;
-      --rose-container: #FAF0F2;
-      --rose-dark: #6E3B44;
-      --sand-container: #F9F5EF;
-      --sand-dark: #544230;
-      --text-primary: #1E292B;
-      --text-secondary: #52606D;
-      --text-muted: #7B8794;
+      --bg-muted: #F3F5F3;
+      --border-subtle: #E6EAE7;
+      --sage-primary: #4D7C6B;
+      --sage-container: #ECF3F0;
+      --sage-border: #CFE0D9;
+      --sage-dark: #2B4D41;
+      --lavender-container: #F3F1F7;
+      --lavender-dark: #433954;
+      --rose-container: #FAF0F0;
+      --rose-dark: #6B3432;
+      --sand-container: #F9F4EE;
+      --sand-dark: #5A3E24;
+      --text-primary: #1A2422;
+      --text-secondary: #5A6866;
+      --text-muted: #7D8A88;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -36,40 +43,256 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    .topbar { background: var(--bg-card); border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0; z-index: 10; }
-    .topbar-inner { max-width: 880px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-primary); }
-    .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: var(--sage-container); border: 1px solid var(--sage-border); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .brand-title { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
-    .brand-sub { font-size: 0.8rem; color: var(--text-secondary); display: block; }
-    .lang-nav { display: flex; gap: 8px; }
-    .lang-pill { display: inline-block; padding: 7px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; border: 1px solid var(--sage-border); background: var(--sage-container); color: var(--sage-dark); }
-    .lang-pill.secondary { background: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary); }
-    main { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
-    .hero, .section-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 28px; margin-bottom: 24px; }
-    .hero h1 { margin: 0 0 8px; font-size: 1.7rem; line-height: 1.25; color: var(--text-primary); }
-    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .badge { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
-    .badge.sage { background: var(--sage-container); color: var(--sage-dark); }
-    .badge.lavender { background: var(--lavender-container); color: var(--lavender-dark); }
-    .badge.rose { background: var(--rose-container); color: var(--rose-dark); }
-    .section-card h2 { margin: 0 0 6px; font-size: 1.45rem; color: var(--sage-dark); border-bottom: 2px solid var(--sage-container); padding-bottom: 10px; }
-    .section-card h3 { margin: 24px 0 8px; font-size: 1.08rem; color: var(--text-primary); }
-    .section-card p { margin: 0 0 12px; color: var(--text-secondary); }
-    .section-card ul { margin: 8px 0 14px; padding-left: 20px; color: var(--text-secondary); }
-    .section-card li { margin-bottom: 6px; }
-    .callout { border-radius: 14px; padding: 16px 18px; margin: 16px 0; font-size: 0.94rem; }
-    .callout.sage { background: var(--sage-container); border: 1px solid var(--sage-border); color: var(--sage-dark); }
-    .callout.sand { background: var(--sand-container); border: 1px solid #EAE1D5; color: var(--sand-dark); }
-    .callout strong { display: block; margin-bottom: 4px; }
-    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; color: var(--text-secondary); overflow-wrap: anywhere; }
-    th { background: var(--bg-muted); color: var(--text-primary); font-weight: 600; }
-    code { background: var(--bg-muted); padding: 2px 6px; border-radius: 6px; font-size: 0.86em; color: var(--text-primary); overflow-wrap: anywhere; }
-    a { color: var(--sage-primary); }
-    footer { text-align: center; font-size: 0.85rem; color: var(--text-muted); padding-top: 12px; }
-    @media (max-width: 600px) { .hero, .section-card { padding: 20px; } .hero h1 { font-size: 1.4rem; } }
+
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--sage-container);
+      border: 1px solid var(--sage-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .lang-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-pill {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--sage-border);
+      background: var(--sage-container);
+      color: var(--sage-dark);
+      transition: background-color 0.15s ease;
+    }
+
+    .lang-pill.secondary {
+      background: var(--bg-card);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .lang-pill:hover {
+      background: #DFECE6;
+      color: var(--sage-dark);
+    }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .badge.sage {
+      background: var(--sage-container);
+      color: var(--sage-dark);
+    }
+
+    .badge.lavender {
+      background: var(--lavender-container);
+      color: var(--lavender-dark);
+    }
+
+    .badge.rose {
+      background: var(--rose-container);
+      color: var(--rose-dark);
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .section-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      color: var(--sage-dark);
+      border-bottom: 2px solid var(--sage-container);
+      padding-bottom: 10px;
+    }
+
+    .section-card h3 {
+      margin: 24px 0 8px;
+      font-size: 1.08rem;
+      color: var(--text-primary);
+    }
+
+    .section-card p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+
+    .section-card ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+
+    .section-card li {
+      margin-bottom: 6px;
+    }
+
+    .callout {
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.94rem;
+    }
+
+    .callout.sage {
+      background: var(--sage-container);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-dark);
+    }
+
+    .callout.sand {
+      background: var(--sand-container);
+      border: 1px solid #E9DCCD;
+      color: var(--sand-dark);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    code {
+      background: var(--bg-muted);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.86em;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--sage-primary);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .hero, .section-card {
+        padding: 20px;
+      }
+      .hero h1 {
+        font-size: 1.4rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -78,8 +301,8 @@
       <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
-            <path d="M54,18 C70,34 78,50 78,66 C78,79.25 67.25,90 54,90 C40.75,90 30,79.25 30,66 C30,50 38,34 54,18 Z" fill="#4B7A66"/>
-            <path d="M54,36 C62,47 66,57 66,66 C66,72.63 60.63,78 54,78 C47.37,78 42,72.63 42,66 C42,57 46,47 54,36 Z" fill="#EBF3EE"/>
+            <path d="M54,18 C70,34 78,50 78,66 C78,79.25 67.25,90 54,90 C40.75,90 30,79.25 30,66 C30,50 38,34 54,18 Z" fill="#4D7C6B"/>
+            <path d="M54,36 C62,47 66,57 66,66 C66,72.63 60.63,78 54,78 C47.37,78 42,72.63 42,66 C42,57 46,47 54,36 Z" fill="#ECF3F0"/>
           </svg>
         </span>
         <span>
@@ -93,71 +316,231 @@
       </nav>
     </div>
   </header>
+
   <main id="top">
     <section class="hero">
       <h1>Gizlilik Politikası / Privacy Policy</h1>
       <p style="margin: 0; color: var(--text-secondary);">
-        <strong>Uygulama / Application:</strong> Sakin Döngü (<code>com.sakindongu.app</code>)<br />
-        <strong>Son Güncelleme / Last Updated:</strong> 19 Kasım 2026 / November 19, 2026
+        <strong>Uygulama / Application:</strong> Sakin Döngü (<code>com.sakindongu.app</code> • <code>v1.4.2</code>)<br />
+        <strong>Son Güncelleme / Last Updated:</strong> 25 Aralık 2026 / December 25, 2026
       </p>
       <div class="meta-row">
         <span class="badge sage">%100 Cihaz İçi (Local-First)</span>
-        <span class="badge lavender">AdMob Yalnızca NPA (npa=1)</span>
+        <span class="badge lavender">AdMob Hazır • Yalnızca NPA (npa=1 + UMP)</span>
         <span class="badge rose">Hesap &amp; Bulut Sunucusu Yok</span>
       </div>
     </section>
+
+    <!-- TURKISH SECTION -->
     <article id="tr" class="section-card" lang="tr">
       <h2>1. Türkçe Gizlilik Politikası</h2>
+
       <div class="callout sage">
         <strong>Özet: Sağlık ve döngü verileriniz yalnızca kendi cihazınızda kalır.</strong>
         Sakin Döngü, geliştirici sunucularına veya herhangi bir bulut hizmetine kişisel sağlık verisi aktarmaz. Hesap oluşturmanız gerekmez; tüm döngü, BBT, mukus, LH şeridi ve not verileriniz cihazınızın yerel alanında saklanır.
       </div>
+
       <h3>1.1. Toplanmayan ve Cihazda Tutulan Veriler</h3>
-      <p>Uygulama içine girdiğiniz tüm üreme sağlığı ve döngü verileri (adet günleri, bazal vücut sıcaklığı [BBT], servikal mukus gözlemleri, LH ovülasyon şeridi kayıtları ve fotoğrafları, gebelik testi kayıtları, takviyeler, laboratuvar sonuçları, doktor soru notları ve Dinlenme/Kayıp modu tercihleri) <strong>yalnızca cihazınızın özel yerel SQLite veritabanında ve uygulama içi korumalı alanında</strong> saklanır.</p>
+      <p>
+        Uygulama içine girdiğiniz tüm üreme sağlığı ve döngü verileri (ana ekran tek dokunuş regl başlangıç ve bitiş tarihi kısayolları ile oluşturulan adet günleri, 2 haftalık ve aylık Mini Takvim kayıtları, bazal vücut sıcaklığı [BBT], servikal mukus gözlemleri, LH ovülasyon şeridi kayıtları ve fotoğrafları, günlük belirti ve ruh hali kayıtları [kramp şiddeti dahil], gebelik testi kayıtları, 90 günlük folik asit ve takviye kayıtları, laboratuvar sonuçları, doktor soru notları, isteğe bağlı döngü fazı hatırlatma tercihleri ile Sakin Bekleme [TWW] ve Dinlenme/Kayıp modu tercihleri) <strong>yalnızca cihazınızın özel yerel SQLite veritabanında ve uygulama içi korumalı alanında</strong> saklanır.
+      </p>
       <ul>
         <li>Geliştiricinin işlettiği hiçbir sunucu veya uzaktan veritabanı yoktur.</li>
         <li>Android otomatik bulut yedeği kapalıdır (<code>android:allowBackup="false"</code>) ve düz metin ağ trafiği engellenmiştir (<code>android:usesCleartextTraffic="false"</code>).</li>
-        <li><strong>Yerel PIN &amp; Biyometrik Kilit:</strong> İsteğe bağlı 4 haneli PIN kodunuz rastgele tuzlu <code>PBKDF2-HMAC-SHA256</code> özeti olarak yalnızca cihazda tutulur. Biyometrik doğrulama Android sisteminin güvenli <code>BiometricPrompt</code> API'si üzerinden gerçekleşir.</li>
-        <li><strong>Şifreli Yerel Yedekleme (<code>.sakinbackup</code>):</strong> Dışa aktarma yaptığınızda tüm verileriniz ve gömülü şerit fotoğraflarınız, tamamen cihaz üzerinde belirlediğiniz parola ile <strong>AES-256-GCM + PBKDF2-HMAC-SHA256</strong> kullanılarak şifrelenir.</li>
+        <li><strong>Yerel PIN &amp; Biyometrik Kilit:</strong> İsteğe bağlı 4 haneli PIN kodunuz rastgele tuzlu <code>PBKDF2-HMAC-SHA256</code> özeti olarak yalnızca cihazda tutulur. Biyometrik doğrulama Android sisteminin güvenli <code>BiometricPrompt</code> API'si üzerinden gerçekleşir; parmak izi/yüz veriniz uygulamayla paylaşılmaz.</li>
+        <li><strong>Şifreli Yerel Yedekleme (<code>.sakinbackup</code> v2):</strong> Dışa aktarma yaptığınızda tüm verileriniz ve gömülü şerit fotoğraflarınız, tamamen cihaz üzerinde belirlediğiniz parola ile <strong>AES-256-GCM + PBKDF2-HMAC-SHA256</strong> kullanılarak şifrelenir. Oluşturulan <code>.sakinbackup</code> (v2) dosyasını doğrudan cihazınıza kaydedebilir veya Android sistem paylaşım penceresiyle dilediğiniz konuma aktarabilirsiniz. Parolanızı unutmanız halinde geliştirici dahil hiç kimse yedeğinizi çözemez.</li>
+        <li><strong>Doktor PDF Raporu &amp; Çoklu Döngü Belirti Örüntüleri:</strong> BBT/mukus/LH özetini, çoklu döngü belirti örüntülerini, laboratuvar sonuçlarını ve doktor sorularınızı içeren PDF raporu tamamen cihaz içinde oluşturulur; siz paylaşmadıkça hiçbir yere gönderilmez.</li>
       </ul>
-      <h3>1.2. Reklamlar: Yalnızca Google AdMob Kişiselleştirilmemiş Reklamlar (NPA)</h3>
-      <p>Sakin Döngü, uygulamanın sürdürülebilirliği için yalnızca sınırlı alanlarda <strong>Google AdMob</strong> banner reklamları gösterir. Tüm reklam istekleri teknik olarak <strong>Kişiselleştirilmemiş Reklamlar (Non-Personalized Ads — <code>npa = "1"</code>)</strong> olarak yapılandırılmıştır:</p>
+
+      <h3>1.2. Reklamlar: Yalnızca Google AdMob Kişiselleştirilmemiş Reklamlar (NPA + UMP)</h3>
+      <p>
+        Sakin Döngü, uygulamanın ücretsiz sürdürülebilirliği için yalnızca sınırlı bilgilendirme ve özet ekranlarının (<em>Bugün</em>, <em>Semptotermal Grafik</em> ve <em>Bilimsel SSS</em>) kaydırma sonlarında sakin alt bant (banner) biçiminde <strong>Google AdMob</strong> (<code>app-ads.txt</code> doğrulanmış, yayın durumu: <em>Hazır</em>) reklamları gösterir. Tüm reklam istekleri teknik olarak <strong>Kişiselleştirilmemiş Reklamlar (Non-Personalized Ads — <code>npa = "1"</code>)</strong> olarak yapılandırılmıştır:
+      </p>
       <ul>
-        <li>Sağlık, döngü, doğurganlık, BBT, mukus, LH, gebelik testi veya Kayıp/Dinlenme modu verileriniz <strong>hiçbir koşulda</strong> Google AdMob'a veya reklam ağlarına gönderilmez; sağlık tabanlı reklam hedeflemesi yapılmaz.</li>
-        <li><em>Dinlenme ve Kayıp Modu (Rest &amp; Loss Mode)</em> aktifken ve İlk Kurulum, PIN Kilidi, veri giriş formları, kamera/şerit çekimi ve Doktor PDF ekranlarında reklamlar tamamen kapatılır.</li>
+        <li>Sağlık, döngü, doğurganlık, regl başlangıç/bitiş tarihleri, BBT, mukus, LH, gebelik testi veya Kayıp/Dinlenme modu verileriniz <strong>hiçbir koşulda</strong> Google AdMob'a veya reklam ağlarına gönderilmez; sağlık tabanlı reklam hedeflemesi yapılmaz.</li>
+        <li><strong>Google UMP Rıza Yönetimi (EEA / Birleşik Krallık / İsviçre / ABD):</strong> İlgili bölgelerdeki kullanıcılar için reklam isteği öncesinde resmi Google User Messaging Platform (UMP) rıza akışı sunulur; kullanıcılar rıza tercihlerini diledikleri zaman uygulama içinden <strong>Ayarlar → Reklam Gizliliği Seçenekleri</strong> üzerinden görüntüleyip güncelleyebilir.</li>
+        <li>Tam ekran geçiş (interstitial) veya uygulama açılış reklamı kullanılmaz; <em>Dinlenme ve Kayıp Modu (Rest &amp; Loss Mode)</em> aktifken ve İlk Kurulum (Onboarding), PIN/Biyometrik Kilit, günlük veri giriş pencereleri, kamera/şerit çekimi ve Doktor PDF ekranlarında reklamlar tamamen kapatılır.</li>
       </ul>
+
       <h3>1.3. Reklam Kimliği (<code>AD_ID</code>) ve Cihaz Tanımlayıcıları Şeffaflığı</h3>
-      <p>Uygulama içindeki Google Mobile Ads SDK'sı (<code>play-services-ads</code>) Android <code>AD_ID</code> iznini beyan eder ve reklam sunumu, sıklık sınırlaması, toplu ölçüm ve sahtecilik önleme amacıyla teknik tanımlayıcıları (<code>AD_ID</code>, IP tabanlı kaba konum, reklam etkileşimi ve çökme tanılama verileri) işleyebilir. Android <strong>Ayarlar → Gizlilik → Reklamlar</strong> üzerinden Reklam Kimliğinizi sıfırlayabilir veya silebilirsiniz. Detaylar: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a>.</p>
-      <h3>1.4. Uygulama İzinleri</h3>
-      <div class="table-wrap"><table><thead><tr><th>İzin</th><th>Kullanım Amacı</th></tr></thead><tbody><tr><td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td><td>Yalnızca Google AdMob Kişiselleştirilmemiş (NPA) banner reklamlarını yüklemek için kullanılır.</td></tr><tr><td><code>POST_NOTIFICATIONS</code> &amp; <code>RECEIVE_BOOT_COMPLETED</code></td><td>İsteğe bağlı BBT veya takviye hatırlatıcılarını cihaz içinde zamanlamak için kullanılır.</td></tr><tr><td><code>USE_BIOMETRIC</code></td><td>İsteğe bağlı parmak izi/yüz tanıma ile uygulama kilidini açmak için kullanılır.</td></tr></tbody></table></div>
-      <h3>1.5. KVKK ve GDPR Kapsamındaki Haklarınız &amp; Tek Tıkla Veri Silme</h3>
-      <p>6698 sayılı KVKK ve GDPR kapsamında uygulama içinden <strong>Ayarlar → Yedekleme ve Veri Yönetimi → Tüm Verileri Kalıcı Olarak Sil</strong> düğmesiyle tüm yerel verilerinizi anında kalıcı olarak silebilirsiniz.</p>
-      <h3>1.6. Tıbbi Sorumluluk Reddi ve Yaş Sınırı</h3>
-      <div class="callout sand"><strong>Tıbbi Tanı veya Doğum Kontrolü Aracı Değildir</strong>Sakin Döngü yalnızca bilgilendirme ve kişisel döngü günlüğü tutma amacıyla tasarlanmıştır. Tıbbi bir cihaz (SaMD) değildir; hastalık teşhisi, tedavisi veya gebelikten korunma (doğum kontrolü) amacıyla kullanılamaz.</div>
-      <p>Uygulama <strong>18 yaş ve üzeri yetişkinler</strong> için tasarlanmıştır.</p>
-      <h3>1.7. İletişim</h3>
-      <p><strong>E-posta:</strong> <a href="mailto:sertunreklam1@gmail.com">sertunreklam1@gmail.com</a><br /><strong>Geliştirici Web Sitesi:</strong> <a href="https://ta1dp.github.io" target="_blank" rel="noopener noreferrer">https://ta1dp.github.io</a><br /><strong>Kanonik Politika Adresi:</strong> <a href="https://ta1dp.github.io/sakin-dongu-privacy.html">https://ta1dp.github.io/sakin-dongu-privacy.html</a></p>
+      <p>
+        Sakin Döngü yalnızca Kişiselleştirilmemiş Reklamlar (NPA) istese de, uygulama içindeki Google Mobile Ads SDK'sı (<code>com.google.android.gms:play-services-ads</code>) Android <code>AD_ID</code> iznini beyan eder ve reklam sunumu, sıklık sınırlaması, toplu reklam ölçümü ve sahtecilik/geçersiz trafik önleme amacıyla aşağıdaki teknik verileri işleyebilir:
+      </p>
+      <ul>
+        <li>Android Reklam Kimliği (<code>AD_ID</code>) ve cihaz/uygulama tanımlayıcıları</li>
+        <li>IP adresinden türetilen kaba konum (ülke/şehir düzeyi)</li>
+        <li>Reklam gösterim/tıklama etkileşimleri ve SDK çökme/performans tanılama verileri</li>
+      </ul>
+      <p>
+        Bu işleme Google Play Veri Güvenliği (Data Safety) beyanımızla birebir uyumludur. Android cihazınızda <strong>Ayarlar → Gizlilik → Reklamlar</strong> (veya <strong>Google → Reklamlar</strong>) menüsünden Reklam Kimliğinizi dilediğiniz zaman sıfırlayabilir veya silebilirsiniz. Google'ın reklam verilerini nasıl işlediği hakkında bilgi için <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a> sayfasını inceleyebilirsiniz.
+      </p>
+
+      <h3>1.4. Google Play Uygulama İçi Değerlendirme (In-App Review), Paylaşım ve İsteğe Bağlı Destekçi Paketi Durumu</h3>
+      <ul>
+        <li><strong>Google Play Uygulama İçi Değerlendirme API'si (<code>com.google.android.play:review-ktx</code>):</strong> Uygulama deneyimini puanlayabilmeniz için resmi Google Play In-App Review API'si kullanılır. Değerlendirme penceresi doğrudan cihazınızdaki <strong>Google Play Hizmetleri (Google Play Services)</strong> tarafından açılır ve yönetilir; geliştiriciye veya Google'a <strong>hiçbir döngü, BBT, mukus, LH, semptom veya kişisel sağlık verisi aktarılmaz</strong>. Değerlendirme penceresi yalnızca cihaz içi yerel kullanım adımlarına göre (ör. Doktor PDF raporu oluşturma veya düzenli kayıt sonrası) seyrek aralıklarla çağrılır ve <em>Dinlenme ve Kayıp Modu</em> aktifken kesinlikle gösterilmez.</li>
+        <li><strong>Uygulama Bağlantısı Paylaşımı:</strong> Uygulama içindeki <em>"Arkadaşına Öner"</em> kısayolu yalnızca Android sistem paylaşım penceresini (<code>Intent.ACTION_SEND</code>) açarak herkese açık Google Play mağaza bağlantısını paylaşmanıza olanak tanır; mesaja hiçbir kişisel veri veya sağlık kaydı eklenmez.</li>
+        <!-- [IAP_BILLING_TOGGLE_START]
+             ÖNEMLİ YAYIN NOTU (Play Console Ödeme Profili Aktifleştiğinde Değiştirilecek Blok):
+             Play Console -> Ödeme ayarları (/paymentssettings) üzerinden Ödeme Profili aktif edilip
+             `sakin_dongu_supporter` ürünü yayına alındığında ve Play Console Veri Güvenliği (Data Safety)
+             formunda "Finansal bilgiler -> Satın alma geçmişi: Evet" işaretlendiğinde, aşağıdaki
+             "Şu anda aktif uygulama içi satın alma bulunmamaktadır" maddesini SİLİP yerine bu yorum
+             içindeki aktif Google Play Billing maddesini devreye alın:
+
+        <li><strong>İsteğe Bağlı Google Play Faturalandırma (Destekçi / Reklamsız Paket):</strong> İsteğe bağlı tek seferlik destekçi paketi (<code>sakin_dongu_supporter</code>) satın alımları ve <em>Satın Alımları Geri Yükle</em> doğrulamaları doğrudan resmi <strong>Google Play Faturalandırma (Google Play Billing)</strong> altyapısı üzerinden gerçekleştirilir. Kredi kartı, banka kartı veya IBAN gibi ödeme bilgileriniz yalnızca Google Play tarafından işlenir; uygulama veya geliştirici ödeme aracı verilerinize asla erişmez ve bunları toplamaz. Google Play Billing SDK'sı yalnızca reklamsız destekçi hak sahipliğini cihazınızda doğrulamak ve geri yüklemek amacıyla Google Play satın alma durumu belirtecini (satın alma geçmişi/yetkilendirme durumu) işler; bu işlem hiçbir sağlık veya döngü verinizle ilişkilendirilmez.</li>
+        [IAP_BILLING_TOGGLE_END] -->
+        <li><strong>İsteğe Bağlı Google Play Faturalandırma (Ödeme &amp; Destekçi Paketi) Şeffaflık Notu:</strong> <code>v1.4.2</code> (25 Aralık 2026) sürümü itibarıyla Sakin Döngü içinde aktif bir uygulama içi satın alma (IAP) veya ücretli abonelik <strong>bulunmamaktadır</strong>; uygulama herhangi bir finansal veri veya satın alma geçmişi toplamaz (Google Play Veri Güvenliği beyanımızla birebir uyumlu olarak). İlerleyen bir güncellemede Google Play Ödeme Profili aktifleştirilerek isteğe bağlı <em>"Destekçi / Reklamsız"</em> seçeneği sunulduğunda, tüm işlemler yalnızca resmi <strong>Google Play Billing</strong> altyapısı üzerinden yürütülecek (geliştirici kart/ödeme bilgilerinizi asla görmeyecek) ve özelliğin yayına girmesiyle eşzamanlı olarak hem bu Gizlilik Politikası hem de Google Play Veri Güvenliği beyanı güncellenecektir.</li>
+      </ul>
+
+      <h3>1.5. Uygulama İzinleri</h3>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>İzin</th>
+            <th>Kullanım Amacı</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td>
+            <td>Yalnızca Google AdMob Kişiselleştirilmemiş (NPA) banner reklamlarını ve UMP rıza formunu yüklemek için kullanılır. Kişisel sağlık verisi ağa gönderilmez.</td>
+          </tr>
+          <tr>
+            <td><code>POST_NOTIFICATIONS</code> &amp; <code>RECEIVE_BOOT_COMPLETED</code></td>
+            <td>Folik asit/takviye hatırlatıcısı, 2 saatlik LH hazırlık sayacı ve isteğe bağlı döngü fazı hatırlatıcıları için yalnızca cihaz içi, Doze-uyumlu <code>AlarmManager</code> (<code>setAndAllowWhileIdle</code>) zamanlaması amacıyla kullanılır; <strong><code>SCHEDULE_EXACT_ALARM</code> veya <code>USE_EXACT_ALARM</code> izni kullanılmaz</strong>. Cihaz yeniden başlatıldığında, uygulama güncellendiğinde veya saat/saat dilimi değiştiğinde aktif hatırlatıcılar <code>BootReceiver</code> ile otomatik yenilenir. Ayarlar'daki <em>Test bildirimi gönder</em> seçeneğiyle bildirim kurulumu doğrulanabilir; kilit ekranında nötr metin desteği sunulur ve <em>Dinlenme/Kayıp Modu</em> aktifken tüm hatırlatıcılar otomatik olarak durdurulur.</td>
+          </tr>
+          <tr>
+            <td><code>USE_BIOMETRIC</code></td>
+            <td>İsteğe bağlı parmak izi/yüz tanıma ile uygulama kilidini açmak için kullanılır.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>1.6. KVKK ve GDPR Kapsamındaki Haklarınız &amp; Tek Tıkla Veri Silme</h3>
+      <p>
+        6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) kapsamında verileriniz doğrudan kendi cihazınızda bulunduğu için tam kontrol sizdedir:
+      </p>
+      <ul>
+        <li><strong>Erişim ve Veri Taşınabilirliği:</strong> Tüm kayıtlarınızı uygulama içinde görüntüleyebilir, çoklu döngü belirti örüntülerini de içeren Doktor PDF Raporu oluşturabilir veya şifreli <code>.sakinbackup</code> (v2) dosyasını doğrudan cihazınıza kaydedip/paylaşarak dışa aktarabilirsiniz.</li>
+        <li><strong>Tek Tıkla Tüm Veriyi Kalıcı Sil:</strong> Uygulama içinden <strong>Ayarlar → Şifreli yedekleme (.sakinbackup) ve veri → Tüm veriyi kalıcı sil</strong> düğmesini (onay ekranında <em>Evet, Kalıcı Sil</em>) kullanarak tüm yerel veritabanı kayıtlarını ve şerit görsellerini anında kalıcı olarak silebilirsiniz. Uygulamayı cihazınızdan kaldırmanız da tüm yerel verileri siler.</li>
+        <li><strong>Reklam Tanımlayıcısı Kontrolü:</strong> Android sistem ayarlarından <code>AD_ID</code>'yi silebilirsiniz.</li>
+      </ul>
+
+      <h3>1.7. Tıbbi Sorumluluk Reddi ve Yaş Sınırı</h3>
+      <div class="callout sand">
+        <strong>Tıbbi Tanı veya Doğum Kontrolü Aracı Değildir</strong>
+        Sakin Döngü yalnızca bilgilendirme ve kişisel döngü günlüğü tutma amacıyla tasarlanmıştır. Tıbbi bir cihaz (SaMD) değildir; hastalık teşhisi, tedavisi veya gebelikten korunma (doğum kontrolü) amacıyla kullanılamaz. PKOS, luteal faz veya doğurganlık ile ilgili kararlar için mutlaka kadın hastalıkları ve doğum uzmanına danışınız.
+      </div>
+      <p>
+        Uygulama <strong>18 yaş ve üzeri yetişkinler</strong> için tasarlanmıştır; 13 yaş altı çocuklara yönelik değildir ve bilerek çocuklardan veri toplamaz.
+      </p>
+
+      <h3>1.8. İletişim</h3>
+      <p>
+        Gizlilik politikası veya veri güvenliği ile ilgili sorularınız için geliştirici ile iletişime geçebilirsiniz:<br />
+        <strong>E-posta:</strong> <a href="mailto:sertunreklam1@gmail.com">sertunreklam1@gmail.com</a><br />
+        <strong>Geliştirici Web Sitesi:</strong> <a href="https://ta1dp.github.io" target="_blank" rel="noopener noreferrer">https://ta1dp.github.io</a><br />
+        <strong>Kanonik Politika Adresi:</strong> <a href="https://ta1dp.github.io/sakin-dongu-privacy.html">https://ta1dp.github.io/sakin-dongu-privacy.html</a>
+      </p>
     </article>
+
+    <!-- ENGLISH SECTION -->
     <article id="en" class="section-card" lang="en">
       <h2>2. English Privacy Policy</h2>
+
       <div class="callout sage">
         <strong>Summary: Your health and cycle data never leaves your device.</strong>
         Sakin Döngü operates on a strict 100% local-first architecture. We do not require an account, operate remote servers, or upload your reproductive health data to any cloud.
       </div>
+
       <h3>2.1. On-Device Data &amp; Local Encryption</h3>
-      <p>All cycle and fertility observations you log are stored <strong>exclusively in your device's private local SQLite database and app-sandboxed storage</strong>. <code>android:allowBackup="false"</code> and <code>android:usesCleartextTraffic="false"</code> are enforced. Optional encrypted backups (<code>.sakinbackup</code>) use on-device <strong>AES-256-GCM + PBKDF2-HMAC-SHA256</strong>.</p>
-      <h3>2.2. Advertising: Google AdMob Non-Personalized Ads (NPA) Only</h3>
-      <p>Banner ads are served via <strong>Google AdMob</strong> strictly configured for <strong>Non-Personalized Ads (<code>npa = "1"</code>)</strong>. Reproductive health data is never shared with Google AdMob or any third party, and ads are completely suppressed in Rest &amp; Loss Mode, Onboarding, PIN lock, data-entry modals, camera capture, and Doctor PDF export.</p>
-      <h3>2.3. Advertising ID (<code>AD_ID</code>) Transparency</h3>
-      <p>The Google Mobile Ads SDK declares <code>AD_ID</code> and may collect technical signals (Advertising ID, IP-derived coarse location, ad interactions, diagnostics) strictly for serving non-personalized ads, frequency capping, aggregated measurement, and fraud prevention. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</p>
-      <h3>2.4. Your Rights &amp; One-Tap Permanent Deletion</h3>
-      <p>Use <strong>Settings → Backup &amp; Data Management → Delete All Data</strong> inside the app to permanently wipe all local records and strip images immediately, or uninstall the app.</p>
-      <h3>2.5. Medical Disclaimer &amp; Age Policy</h3>
-      <div class="callout sand"><strong>Not a Medical Device or Contraception Tool</strong>Sakin Döngü is an educational cycle-journaling companion only. It is not a medical device (SaMD), does not provide diagnosis or treatment, and must not be used as birth control. Intended for adults aged 18+.</div>
-      <h3>2.6. Contact</h3>
-      <p><strong>Email:</strong> <a href="mailto:sertunreklam1@gmail.com">sertunreklam1@gmail.com</a><br /><strong>Website:</strong> <a href="https://ta1dp.github.io" target="_blank" rel="noopener noreferrer">https://ta1dp.github.io</a><br /><strong>Canonical Policy URL:</strong> <a href="https://ta1dp.github.io/sakin-dongu-privacy.html">https://ta1dp.github.io/sakin-dongu-privacy.html</a></p>
+      <p>
+        All cycle and fertility observations you log—including period dates recorded via Home screen 1-tap Period Start/End shortcuts and the compact 2-week/Month Mini Calendar, basal body temperature (BBT), cervical mucus logs, LH ovulation test strips and photos, daily symptom and mood logs (including cramp severity), pregnancy test logs, 90-day folic acid and supplement routines, lab results, doctor question notes, optional cycle-phase reminder preferences, and Calm TWW / Rest &amp; Loss mode settings—are stored <strong>exclusively in your device's private local SQLite database and app-sandboxed storage</strong>.
+      </p>
+      <ul>
+        <li>We do not run any backend servers or cloud databases.</li>
+        <li>Android OS cloud auto-backup is disabled (<code>android:allowBackup="false"</code>) and cleartext network traffic is blocked (<code>android:usesCleartextTraffic="false"</code>).</li>
+        <li><strong>Local PIN &amp; Biometric Lock:</strong> Your optional 4-digit PIN is hashed locally using salted <code>PBKDF2-HMAC-SHA256</code>. Optional biometric unlock uses Android's hardware-backed <code>BiometricPrompt</code>; biometric templates are never accessed by the app.</li>
+        <li><strong>Encrypted Local Backups (<code>.sakinbackup</code> v2):</strong> When you export a backup, all records and embedded strip images are encrypted on-device with your password using <strong>AES-256-GCM + PBKDF2-HMAC-SHA256</strong>. You can save the <code>.sakinbackup</code> (v2) file directly to your device or share it via Android's system share sheet. Neither the app nor the developer can recover a lost backup password.</li>
+        <li><strong>Doctor PDF Report &amp; Multi-Cycle Symptom Patterns:</strong> Clinical summary PDFs—including BBT/mucus/LH summaries, multi-cycle symptom patterns, lab logs, and doctor questions—are rendered strictly on-device and never uploaded unless you explicitly share them.</li>
+      </ul>
+
+      <h3>2.2. Advertising: Google AdMob Non-Personalized Ads (NPA + UMP) Only</h3>
+      <p>
+        To keep Sakin Döngü freely accessible, calm inline bottom banner ads are served only at the bottom of select summary and educational screens (<em>Today</em>, <em>Symptothermal Chart</em>, and <em>Scientific FAQ</em>) via <strong>Google AdMob</strong> (<code>app-ads.txt</code> verified, status: <em>Ready</em>), strictly configured for <strong>Non-Personalized Ads (<code>npa = "1"</code>)</strong>:
+      </p>
+      <ul>
+        <li>Reproductive health data, period start/end dates, cycle phases, BBT, mucus, LH results, or Rest/Loss mode status are <strong>never</strong> shared with Google AdMob or any third party, and no health-based ad targeting is used.</li>
+        <li><strong>Google UMP Consent Management (EEA / UK / Switzerland / US States):</strong> Where required by regional privacy laws, Google's User Messaging Platform (UMP) consent flow is presented before ad requests, and users can revisit preferences anytime via <strong>Settings → Ad Privacy Options</strong>.</li>
+        <li>No interstitial or app-open ads are used, and banners are completely suppressed in <em>Rest &amp; Loss Mode</em> as well as during Onboarding, PIN/Biometric lock, data-entry sheets, camera capture, and Doctor PDF export.</li>
+      </ul>
+
+      <h3>2.3. Advertising ID (<code>AD_ID</code>) &amp; Device Identifiers Transparency</h3>
+      <p>
+        Even though Sakin Döngü enforces Non-Personalized Ads (<code>npa = "1"</code>), the integrated Google Mobile Ads SDK (<code>play-services-ads</code>) declares the <code>com.google.android.gms.permission.AD_ID</code> permission and may collect technical signals solely for serving non-personalized ads, frequency capping, aggregated measurement, and fraud/invalid-traffic prevention:
+      </p>
+      <ul>
+        <li>Android Advertising ID (<code>AD_ID</code>) and app/device identifiers</li>
+        <li>Coarse location derived from IP address (country/city level)</li>
+        <li>Ad impression/interaction events and SDK crash/diagnostics telemetry</li>
+      </ul>
+      <p>
+        This disclosure matches our Google Play Data Safety declaration 1:1. You may reset or delete your Advertising ID at any time in <strong>Android Settings → Privacy → Ads</strong> (or <strong>Google → Ads</strong>). See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> for details.
+      </p>
+
+      <h3>2.4. Google Play In-App Review, App Sharing &amp; Optional Billing Status</h3>
+      <ul>
+        <li><strong>Google Play In-App Review API (<code>com.google.android.play:review-ktx</code>):</strong> Sakin Döngü uses the official Google Play In-App Review API to allow optional store ratings. The review sheet is hosted and managed directly by <strong>Google Play Services</strong> on your device; <strong>zero cycle, BBT, mucus, LH, symptom, or health data is transmitted to Google or the developer</strong>. Prompts are triggered strictly by local on-device milestones with long cooldowns and are completely disabled in <em>Rest &amp; Loss Mode</em>.</li>
+        <li><strong>Share App Link:</strong> The optional <em>"Recommend to a Friend"</em> shortcut uses Android's standard system share sheet (<code>Intent.ACTION_SEND</code>) to share the public Google Play listing URL only, without attaching any personal or health records.</li>
+        <!-- [IAP_BILLING_TOGGLE_START]
+             RELEASE TOGGLE NOTE (Activate ONLY after Play Console Payments Profile + Data Safety "Purchase history: Yes" are live):
+             Replace the inactive-billing bullet below with this active Google Play Billing disclosure:
+
+        <li><strong>Optional Google Play Billing (Supporter / Ad-Free Item):</strong> Optional one-time supporter purchases (<code>sakin_dongu_supporter</code>) and <em>Restore Purchases</em> checks are processed exclusively by <strong>Google Play Billing</strong>. Payment instrument details (credit/debit card, bank account, or billing address) are handled solely by Google Play and are never accessed or collected by the app or developer. Google Play Billing processes purchase history/entitlement tokens solely to verify and restore your ad-free supporter status on-device, completely separate from your local health data.</li>
+        [IAP_BILLING_TOGGLE_END] -->
+        <li><strong>Optional Google Play Billing Transparency Note:</strong> As of <code>v1.4.2</code> (December 25, 2026), Sakin Döngü does <strong>not</strong> offer active in-app purchases (IAP) or paid subscriptions, and therefore collects zero financial information or purchase history (matching our current Google Play Data Safety declaration 1:1). If an optional <em>"Supporter / Ad-Free"</em> item is enabled in a future update once our Google Play Payments Profile is activated, all transactions will be processed exclusively by <strong>Google Play Billing</strong> (the developer never sees payment card or bank details), and both this Privacy Policy and our Google Play Data Safety declaration will be updated simultaneously prior to release.</li>
+      </ul>
+
+      <h3>2.5. App Permissions</h3>
+      <ul>
+        <li><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>: Used exclusively to fetch Non-Personalized AdMob banner ads and Google UMP consent forms. Zero health data is transmitted.</li>
+        <li><code>POST_NOTIFICATIONS</code> &amp; <code>RECEIVE_BOOT_COMPLETED</code>: Used exclusively for local-only, Doze-compatible scheduling via <code>AlarmManager</code> (<code>setAndAllowWhileIdle</code>; <strong><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code> are never used</strong>) for folic acid/supplement reminders, the 2-hour LH preparation timer, and optional cycle-phase reminders. Active schedules are automatically re-armed via <code>BootReceiver</code> after device reboot, app update, or time/timezone changes. You can verify delivery using the <em>Send test notification</em> control in Settings; notifications support neutral lock-screen copy and are automatically paused in <em>Rest &amp; Loss Mode</em>.</li>
+        <li><code>USE_BIOMETRIC</code>: Optional local app unlock via Android BiometricPrompt.</li>
+      </ul>
+
+      <h3>2.6. Your Rights (KVKK &amp; GDPR) &amp; One-Tap Permanent Deletion</h3>
+      <p>
+        Because your health records reside solely on your device, you retain complete control under Turkish KVKK (Law No. 6698) and EU GDPR:
+      </p>
+      <ul>
+        <li><strong>Access &amp; Portability:</strong> Export a Doctor PDF report (including multi-cycle symptom patterns) or save/share an encrypted <code>.sakinbackup</code> (v2) file directly on your device anytime.</li>
+        <li><strong>One-Tap Permanent Erasure:</strong> Use <strong>Settings → Encrypted Backup (.sakinbackup) &amp; Data → Delete All Data Permanently</strong> (<em>Ayarlar → Şifreli yedekleme (.sakinbackup) ve veri → Tüm veriyi kalıcı sil</em>) inside the app to permanently wipe all local records and strip images immediately, or uninstall the app to remove all local storage.</li>
+      </ul>
+
+      <h3>2.7. Medical Disclaimer &amp; Age Policy</h3>
+      <div class="callout sand">
+        <strong>Not a Medical Device or Contraception Tool</strong>
+        Sakin Döngü is an educational cycle-tracking and symptothermal journaling companion. It is not a medical device (SaMD), does not provide medical diagnosis or treatment, and must not be used as contraception or birth control. Always consult a qualified healthcare professional for medical advice.
+      </div>
+      <p>
+        Sakin Döngü is intended for <strong>adults aged 18 and older</strong> and does not knowingly collect data from children.
+      </p>
+
+      <h3>2.8. Contact</h3>
+      <p>
+        For privacy inquiries, contact the developer at:<br />
+        <strong>Email:</strong> <a href="mailto:sertunreklam1@gmail.com">sertunreklam1@gmail.com</a><br />
+        <strong>Developer Website:</strong> <a href="https://ta1dp.github.io" target="_blank" rel="noopener noreferrer">https://ta1dp.github.io</a><br />
+        <strong>Canonical Policy URL:</strong> <a href="https://ta1dp.github.io/sakin-dongu-privacy.html">https://ta1dp.github.io/sakin-dongu-privacy.html</a>
+      </p>
     </article>
-    <footer>Sakin Döngü (<code>com.sakindongu.app</code>) • <a href="https://ta1dp.github.io" target="_blank" rel="noopener noreferrer">ta1dp.github.io</a></footer>
+
+    <footer>
+      Sakin Döngü (<code>com.sakindongu.app</code>) • Local-First Symptothermal Cycle Guide •
+      <a href="https://ta1dp.github.io" target="_blank" rel="noopener noreferrer">ta1dp.github.io</a>
+    </footer>
   </main>
 </body>
 </html>
