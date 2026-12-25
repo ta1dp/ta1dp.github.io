@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKOS ve Düzensiz Döngü Dostu Yumurtlama &amp; Regl Hesaplayıcı | Sakin Döngü</title>
+  <meta name="description" content="21–65 günlük PKOS ve düzensiz döngülere uyumlu ücretsiz yumurtlama, verimli pencere, sonraki regl, 90 günlük folik asit ve çoklu döngü varyans hesaplayıcı. %100 tarayıcı içi, sunucuya veri göndermez." />
+  <link rel="canonical" href="https://ta1dp.github.io/sakin-dongu-hesaplayici.html" />
+  <link rel="alternate" hreflang="tr" href="https://ta1dp.github.io/sakin-dongu-hesaplayici.html" />
+  <link rel="alternate" hreflang="en" href="https://ta1dp.github.io/sakin-dongu-calculator-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ta1dp.github.io/sakin-dongu-hesaplayici.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PKOS ve Düzensiz Döngü Dostu Yumurtlama &amp; Regl Hesaplayıcı | Sakin Döngü" />
+  <meta property="og:description" content="21–65 gün döngü aralığı, luteal faz ayarı, çoklu döngü varyans analizi ve 90 günlük folik asit takibi. %100 tarayıcı içi gizlilik." />
+  <meta property="og:url" content="https://ta1dp.github.io/sakin-dongu-hesaplayici.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "PKOS ve düzensiz döngülerde yumurtlama nasıl hesaplanır?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Klasik 28 günlük takvim hesaplamaları yumurtlamayı hep 14. güne sabitler ve PKOS veya 35–65 günlük döngülerde yanılır. Yumurtlama genellikle bir sonraki regl başlangıcından önceki luteal faz kadar (ortalama 12–14 gün) önce gerçekleşir. Kesin doğrulama için BBT 3'ü 6 üzerinde ısı kayması ve servikal mukus takibi önerilir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "BBT 3/6 termal kayma kuralı nedir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Semptotermal yöntemde, bazal vücut sıcaklığının (BBT) art arda en az 3 gün boyunca önceki 6 günün en yüksek sıcaklığından en az 0,2 °C (veya 3. günde en az +0,2 °C) yukarıda seyretmesi, progesteron artışına bağlı olarak yumurtlamanın gerçekleştiğini geriye dönük doğrular."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "PKOS'ta LH ovülasyon testleri neden birden fazla pozitif çıkabilir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Polikistik Over Sendromu (PKOS) olan bireylerde bazal LH seviyesi yüksek olabilir veya folikül yumurta bırakamadan birden fazla LH dalgalanması yaşanabilir. Bu nedenle LH şeritleri BBT ısı kayması ve servikal mukus gözlemiyle birlikte yorumlanmalıdır."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Bu hesaplayıcıdaki verilerim sunucuya gönderiliyor mu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hayır. Sakin Döngü web hesaplayıcısı %100 tarayıcı içinde (client-side) çalışır. Girdiğiniz tarihler ve döngü süreleri hiçbir sunucuya gönderilmez, kaydedilmez veya analiz araçlarıyla paylaşılmaz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "90 günlük folik asit rutini neden önemlidir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yumurta hücresinin (oosit) olgunlaşma süreci yaklaşık 90 gün sürer. Birçok kadın doğum uzmanı gebelik planlamasından en az 1–3 ay önce günlük folik asit takviyesine başlanmasını önerir. Kesin doz için doktorunuza danışmalısınız."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #FAFAF8;
+      --bg-card: #FFFFFF;
+      --bg-muted: #F4F6F5;
+      --border-subtle: #E8ECEA;
+      --border-strong: #D5DDD9;
+
+      --text-primary: #1E292B;
+      --text-secondary: #52606D;
+      --text-muted: #7B8794;
+
+      --sage-accent: #4B7A66;
+      --sage-dark: #2E5243;
+      --sage-soft: #EBF3EE;
+      --sage-border: #CFE0D6;
+
+      --amber-soft: #FEF7EC;
+      --amber-border: #F5DEC0;
+      --amber-dark: #6D4C1D;
+
+      --shadow-card: 0 2px 10px rgba(30, 41, 43, 0.04);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --focus-ring: 0 0 0 3px rgba(75, 122, 102, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; }
+    button, input, select { font-family: inherit; }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Topbar */
+    .topbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--sage-accent);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.015em;
+      display: block;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .top-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-muted);
+    }
+
+    .top-pill--sage {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      color: var(--sage-dark);
+    }
+
+    .top-pill--sage:hover {
+      background: #dfece5;
+      border-color: var(--sage-accent);
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+      flex: 1;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 26px;
+    }
+
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 72ch;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .card--sage-top {
+      border-top: 4px solid var(--sage-accent);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.24rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--sage-border);
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      white-space: nowrap;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--sage-accent);
+      box-shadow: var(--focus-ring);
+      background: var(--bg-card);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--sage-accent);
+      cursor: pointer;
+    }
+
+    .range-num {
+      width: 76px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--sage-border);
+      color: var(--sage-dark);
+      background: var(--sage-soft);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: var(--sage-accent);
+      border-color: var(--sage-accent);
+      color: #FFFFFF;
+    }
+
+    /* Results Panel */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-box {
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .metric-box--highlight {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      grid-column: 1 / -1;
+    }
+
+    .metric-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .metric-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .metric-box--highlight .metric-value {
+      color: var(--sage-dark);
+      font-size: 1.24rem;
+    }
+
+    .metric-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Folic Acid Tracker */
+    .folic-box {
+      margin-top: 14px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border-subtle);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--sage-accent);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .milestones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .milestone-pill {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Multi-Cycle Analyzer */
+    .cycle-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pdf-preview {
+      border: 1px solid var(--sage-border);
+      background: var(--bg-canvas);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .pdf-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--sage-border);
+    }
+
+    .pdf-preview-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--sage-dark);
+    }
+
+    .pdf-rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pdf-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .pdf-stat span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .pdf-stat strong {
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .pattern-banner {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-dark);
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    /* Guide & SVG */
+    .svg-wrap {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    .guide-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-list li {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .guide-list strong {
+      color: var(--text-primary);
+    }
+
+    /* CTA Banner */
+    .cta-card {
+      background: linear-gradient(135deg, #EBF3EE 0%, #FFFFFF 65%);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .cta-copy {
+      max-width: 60ch;
+    }
+
+    .cta-copy h2 {
+      margin: 0 0 6px;
+      font-size: 1.28rem;
+      color: var(--sage-dark);
+    }
+
+    .cta-copy p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active { transform: scale(0.99); }
+
+    .btn-primary {
+      background: var(--sage-accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover { background: var(--sage-dark); }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:hover { background: var(--bg-muted); }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      padding: 14px 16px;
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    /* Disclaimer */
+    .notice-box {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-dark);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 22px 16px 40px; }
+      .card, .cta-card { padding: 18px; }
+      .results-grid, .pdf-rows { grid-template-columns: 1fr; }
+      .cycle-inputs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://ta1dp.github.io/" class="brand" aria-label="Sakin Döngü — TA1DP Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c4.5-3.5 7-7.4 7-11.2A7 7 0 0 0 5 9.8C5 13.6 7.5 17.5 12 21Z"></path>
+            <path d="M12 13V7"></path>
+            <path d="M9.5 9.5 12 7l2.5 2.5"></path>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Sakin Döngü</span>
+          <span class="brand-sub">PKOS &amp; Semptotermal Döngü Araçları</span>
+        </span>
+      </a>
+
+      <nav class="topbar-links" aria-label="Sayfa bağlantıları">
+        <a class="top-pill" href="sakin-dongu-doktor.html">Hekim &amp; Klinik QR</a>
+        <a class="top-pill" href="sakin-dongu-indir.html">Uygulamayı İndir</a>
+        <a class="top-pill" href="sakin-dongu-privacy.html">Gizlilik Politikası</a>
+        <a class="top-pill top-pill--sage" href="sakin-dongu-calculator-en.html" hreflang="en" lang="en">English (EN)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="trust-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        %100 Tarayıcı İçi — Girdiğiniz tarihler sunucuya gönderilmez
+      </div>
+      <h1>PKOS ve Düzensiz Döngü Dostu Yumurtlama &amp; Regl Hesaplayıcı</h1>
+      <p>
+        Standart 28 günlük hesaplayıcıların aksine <strong>21–65 günlük uzun veya değişken döngüleri</strong>, kişisel luteal faz süresini (10–16 gün) ve 90 günlük folik asit olgunlaşma rutinini destekleyen bilimsel ön tahmin aracı.
+      </p>
+    </section>
+
+    <!-- ARAÇ 1: YUMURTLAMA VE SONRAKİ REGL HESAPLAYICI -->
+    <section class="card card--sage-top" aria-labelledby="tool1-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="tool1-heading">1. Yumurtlama, Verimli Pencere &amp; 90 Günlük Folik Asit Hesaplayıcı</h2>
+          <p class="section-sub">Son regl başlangıcınızı ve beklenen döngü sürenizi girin; sonuçlar cihazınızda anında hesaplanır.</p>
+        </div>
+        <span class="badge">21–65 Gün PKOS Desteği</span>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <div class="field">
+            <label for="lmpInput">Son Regl Başlangıç Tarihi (1. Gün)</label>
+            <input type="date" id="lmpInput" class="input" />
+          </div>
+
+          <div class="field">
+            <label for="cycleInput">
+              <span>Beklenen / Ortalama Döngü Uzunluğu</span>
+              <span id="cycleDisplay" class="badge">28 gün</span>
+            </label>
+            <div class="range-row">
+              <input type="range" id="cycleRange" min="21" max="65" value="28" aria-label="Döngü uzunluğu kaydırıcı" />
+              <input type="number" id="cycleInput" class="input range-num" min="21" max="65" value="28" />
+            </div>
+            <div class="preset-row" role="group" aria-label="Hızlı döngü uzunluğu şablonları">
+              <button type="button" class="chip-btn" data-cycle-preset="28" data-var-preset="0" aria-pressed="true">28 gün (Klasik)</button>
+              <button type="button" class="chip-btn" data-cycle-preset="35" data-var-preset="3" aria-pressed="false">35 gün (Uzun)</button>
+              <button type="button" class="chip-btn" data-cycle-preset="45" data-var-preset="5" aria-pressed="false">45 gün (PKOS)</button>
+              <button type="button" class="chip-btn" data-cycle-preset="55" data-var-preset="6" aria-pressed="false">55 gün (Geç Yumurtlama)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="lutealInput">
+              <span>İsteğe Bağlı Luteal Faz Süresi</span>
+              <span id="lutealDisplay" class="badge">14 gün (varsayılan)</span>
+            </label>
+            <div class="range-row">
+              <input type="range" id="lutealRange" min="10" max="16" value="14" aria-label="Luteal faz süresi" />
+              <input type="number" id="lutealInput" class="input range-num" min="10" max="16" value="14" />
+            </div>
+            <p class="field-hint">Yumurtlama ile sonraki regl arasındaki sabit faz genellikle 12–14 gündür (düzenlenebilir: 10–16).</p>
+          </div>
+
+          <div class="field">
+            <label for="variabilitySelect">Düzensiz Döngü Payı (± Gün Toleransı)</label>
+            <select id="variabilitySelect" class="input">
+              <option value="0">±0 gün (Düzenli döngü)</option>
+              <option value="2">±2 gün (Hafif değişken)</option>
+              <option value="4">±4 gün (Düzensiz / PKOS aralığı)</option>
+              <option value="6">±6 gün (Geniş PKOS penceresi)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="folicStartInput">Folik Asit Rutini Başlangıç Tarihi (90 Günlük Hedef)</label>
+            <input type="date" id="folicStartInput" class="input" />
+            <p class="field-hint">Boş bırakılırsa son regl başlangıcı baz alınır. Yumurta olgunlaşması ~90 gün sürer.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="results-grid" aria-live="polite">
+            <div class="metric-box metric-box--highlight">
+              <span class="metric-label">Tahmini Verimli Pencere</span>
+              <div class="metric-value" id="resFertile">—</div>
+              <div class="metric-note" id="resFertileNote">—</div>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">Tahmini Yumurtlama</span>
+              <div class="metric-value" id="resOvulation">—</div>
+              <div class="metric-note" id="resOvulationDay">—</div>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">Sonraki Regl Beklentisi</span>
+              <div class="metric-value" id="resNextPeriod">—</div>
+              <div class="metric-note" id="resNextPeriodNote">—</div>
+            </div>
+          </div>
+
+          <div class="folic-box" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.93rem;">90 Günlük Folik Asit Rutini Takipçisi</strong>
+              <span class="badge" id="folicProgressBadge">Gün 1 / 90</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="90" aria-valuenow="1" id="folicProgressBarWrap">
+              <div class="progress-fill" id="folicProgressFill"></div>
+            </div>
+            <div class="milestones" id="folicMilestones"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARAÇ 2: ÇOKLU DÖNGÜ DEĞİŞKENLİK VE PKOS ÖRÜNTÜ ANALİZÖRÜ -->
+    <section class="card" aria-labelledby="tool2-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="tool2-heading">2. Çoklu Döngü Değişkenlik &amp; PKOS Örüntü Analizörü</h2>
+          <p class="section-sub">Geçmiş 2 ila 6 döngü uzunluğunuzu (gün olarak) girin; ortalama, yayılım ve Doktor PDF Raporu özetini görün.</p>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="chip-btn" id="btnSampleRegular">Düzenli Örnek (28-29-28-30)</button>
+          <button type="button" class="chip-btn" id="btnSamplePcos">PKOS Örneği (32-44-38-52)</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="cycle-inputs-grid" id="multiCycleGrid">
+            <div class="field">
+              <label for="c1">1. Döngü (gün)</label>
+              <input type="number" id="c1" class="input cycle-val" min="15" max="120" value="32" placeholder="örn. 32" />
+            </div>
+            <div class="field">
+              <label for="c2">2. Döngü (gün)</label>
+              <input type="number" id="c2" class="input cycle-val" min="15" max="120" value="44" placeholder="örn. 44" />
+            </div>
+            <div class="field">
+              <label for="c3">3. Döngü (gün)</label>
+              <input type="number" id="c3" class="input cycle-val" min="15" max="120" value="38" placeholder="örn. 38" />
+            </div>
+            <div class="field">
+              <label for="c4">4. Döngü (gün)</label>
+              <input type="number" id="c4" class="input cycle-val" min="15" max="120" value="52" placeholder="örn. 52" />
+            </div>
+            <div class="field">
+              <label for="c5">5. Döngü (isteğe bağlı)</label>
+              <input type="number" id="c5" class="input cycle-val" min="15" max="120" value="" placeholder="örn. 41" />
+            </div>
+            <div class="field">
+              <label for="c6">6. Döngü (isteğe bağlı)</label>
+              <input type="number" id="c6" class="input cycle-val" min="15" max="120" value="" placeholder="örn. 36" />
+            </div>
+          </div>
+          <p class="field-hint" style="margin-top:10px;">En az 2 döngü girilmelidir (15–120 gün arası). Hesaplanan ortalamayı tek tıkla yukarıdaki Hesaplayıcıya aktarabilirsiniz.</p>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn btn-ghost" id="btnApplyAvgToCalc" style="padding:9px 14px;font-size:0.84rem;">
+              Ortalamayı Yukarıdaki Hesaplayıcıya Uygula ↑
+            </button>
+          </div>
+        </div>
+
+        <div class="pdf-preview" aria-live="polite">
+          <div class="pdf-preview-head">
+            <span class="pdf-preview-title">Sakin Döngü — Doktor PDF Raporu Önizlemesi</span>
+            <span class="badge" id="pdfCycleCount">4 döngü</span>
+          </div>
+
+          <div class="pdf-rows">
+            <div class="pdf-stat">
+              <span>Ortalama Döngü</span>
+              <strong id="pdfAvg">41,5 gün</strong>
+            </div>
+            <div class="pdf-stat">
+              <span>En Kısa – En Uzun</span>
+              <strong id="pdfMinMax">32 – 52 gün</strong>
+            </div>
+            <div class="pdf-stat">
+              <span>Döngü Yayılımı (Fark)</span>
+              <strong id="pdfSpread">20 gün</strong>
+            </div>
+            <div class="pdf-stat">
+              <span>Tahmini Foliküler Faz Aralığı</span>
+              <strong id="pdfFollicular">18 – 38 gün</strong>
+            </div>
+          </div>
+
+          <div class="pattern-banner" id="pdfPatternNote">—</div>
+          <p class="field-hint" style="margin-top:10px;">
+            <strong>Uygulamadaki tam PDF çıktısı ayrıca şunları içerir:</strong> BBT 3/6 termal kayma grafiği, servikal mukus geçişleri, LH şerit zirveleri, kramp/ruh hali örüntüleri ve 90 günlük folik asit uyumu.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÖRSEL REHBER: BBT 3/6 VE PKOS LH -->
+    <section class="card" aria-labelledby="guide-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="guide-heading">Bilimsel Doğrulama: BBT 3/6 Termal Kayma Kuralı &amp; PKOS'ta LH Şeritleri</h2>
+          <p class="section-sub">Düzensiz döngülerde neden sadece takvime veya tek başına LH şeridine güvenilmemelidir?</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="svg-wrap">
+          <svg viewBox="0 0 520 220" width="100%" height="auto" role="img" aria-label="BBT 3/6 Termal Kayma Grafiği: 6 düşük taban sıcaklığı ardından yumurtlama sonrası 3 yüksek sıcaklık">
+            <rect x="0" y="0" width="520" height="220" rx="10" fill="#FFFFFF" />
+            <!-- Grid lines -->
+            <line x1="48" y1="40" x2="495" y2="40" stroke="#E8ECEA" stroke-width="1" />
+            <line x1="48" y1="80" x2="495" y2="80" stroke="#E8ECEA" stroke-width="1" />
+            <line x1="48" y1="120" x2="495" y2="120" stroke="#E8ECEA" stroke-width="1" />
+            <line x1="48" y1="160" x2="495" y2="160" stroke="#E8ECEA" stroke-width="1" />
+            <!-- Y axis labels -->
+            <text x="10" y="44" font-size="11" fill="#7B8794">36.9°C</text>
+            <text x="10" y="84" font-size="11" fill="#7B8794">36.7°C</text>
+            <text x="10" y="124" font-size="11" fill="#7B8794">36.5°C</text>
+            <text x="10" y="164" font-size="11" fill="#7B8794">36.3°C</text>
+
+            <!-- Coverline -->
+            <line x1="48" y1="108" x2="495" y2="108" stroke="#4B7A66" stroke-width="1.8" stroke-dasharray="6,4" />
+            <text x="54" y="102" font-size="10.5" font-weight="700" fill="#2E5243">Örtü Çizgisi (Son 6 günün en yükseği: 36.55°C)</text>
+
+            <!-- Ovulation vertical marker -->
+            <line x1="305" y1="24" x2="305" y2="180" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,4" />
+            <rect x="255" y="12" width="100" height="20" rx="10" fill="#FEF7EC" stroke="#F5DEC0" />
+            <text x="305" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#6D4C1D">Yumurtlama</text>
+
+            <!-- BBT polyline: 6 baseline + 3 elevated + 1 -->
+            <polyline fill="none" stroke="#1E292B" stroke-width="2.4" points="65,148 105,136 145,152 185,126 225,140 265,118 305,128 345,84 385,72 425,64 465,68" />
+
+            <!-- Baseline 6 dots -->
+            <circle cx="65" cy="148" r="4.5" fill="#7B8794" />
+            <circle cx="105" cy="136" r="4.5" fill="#7B8794" />
+            <circle cx="145" cy="152" r="4.5" fill="#7B8794" />
+            <circle cx="185" cy="126" r="4.5" fill="#7B8794" />
+            <circle cx="225" cy="140" r="4.5" fill="#7B8794" />
+            <circle cx="265" cy="118" r="4.5" fill="#7B8794" />
+            <circle cx="305" cy="128" r="4.5" fill="#7B8794" />
+
+            <!-- 3 elevated dots -->
+            <circle cx="345" cy="84" r="5.5" fill="#4B7A66" stroke="#FFFFFF" stroke-width="1.5" />
+            <circle cx="385" cy="72" r="5.5" fill="#4B7A66" stroke="#FFFFFF" stroke-width="1.5" />
+            <circle cx="425" cy="64" r="5.5" fill="#4B7A66" stroke="#FFFFFF" stroke-width="1.5" />
+            <circle cx="465" cy="68" r="4.5" fill="#4B7A66" />
+
+            <!-- Annotations -->
+            <text x="165" y="196" text-anchor="middle" font-size="11" fill="#52606D">6 gün düşük taban (Foliküler)</text>
+            <text x="405" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#2E5243">3 gün ≥ +0.2°C kayma (Luteal Doğrulama)</text>
+          </svg>
+        </div>
+
+        <ul class="guide-list">
+          <li>
+            <strong>BBT 3/6 Termal Kayma Kuralı:</strong> Yumurtlamadan sonra salgılanan progesteron hormonunun etkisiyle bazal vücut sıcaklığı 0,2–0,5 °C yükselir. Önceki 6 günün en yüksek değerinin üzerinde art arda 3 yüksek ölçüm gördüğünüzde yumurtlama biyolojik olarak doğrulanır.
+          </li>
+          <li>
+            <strong>PKOS'ta Çoklu LH Zirveleri (Yalancı Pik):</strong> PKOS'lu döngülerde vücut bir yumurtayı olgunlaştırmayı birkaç kez deneyebilir. Her denemede LH şeridi koyulaşsa bile <em>BBT ısısı yükselmediyse</em> henüz yumurtlama gerçekleşmemiş olabilir.
+          </li>
+          <li>
+            <strong>Semptotermal Üçlü Sentez:</strong> Sakin Döngü; BBT kayması, servikal mukus (yumurta akı kıvamı) ve LH testlerini birleştirerek PKOS'ta erken veya geç tahmin hatasını en aza indirir.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GOOGLE PLAY CTA -->
+    <section class="cta-card" aria-label="Sakin Döngü Android Uygulamasını İndirin">
+      <div class="cta-copy">
+        <h2>Tüm Döngü Verileriniz Yalnızca Telefonunuzda Kalsın</h2>
+        <p>
+          Sakin Döngü Android uygulaması ile BBT 3/6 grafiğinizi çizin, LH şeritlerinizi zamanlayıcıyla takip edin, tek tıkla <strong>Doktor PDF Raporu</strong> oluşturun ve verilerinizi AES-256-GCM şifreli <code>.sakinbackup</code> olarak saklayın.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.sakindongu.app&listing=pkos-reels&referrer=utm_source%3Dta1dp_web%26utm_medium%3Dcalculator%26utm_campaign%3Dtr_tool" target="_blank" rel="noopener noreferrer">
+          Google Play'den Ücretsiz İndir →
+        </a>
+        <a class="btn btn-ghost" href="sakin-dongu-doktor.html">Hekim &amp; Klinik QR Kartı</a>
+      </div>
+    </section>
+
+    <!-- SSS -->
+    <section class="card" aria-labelledby="faq-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="faq-heading">Sıkça Sorulan Sorular</h2>
+          <p class="section-sub">PKOS, düzensiz döngü hesaplaması ve cihaz içi gizlilik hakkında temel bilgiler.</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>PKOS ve düzensiz döngülerde yumurtlama nasıl hesaplanır?</summary>
+          <p>Klasik 28 günlük hesaplayıcılar yumurtlamayı hep 14. güne sabitler. Oysa 38 veya 52 günlük döngülerde luteal faz genellikle yine 12–14 gün sürer; uzayan kısım yumurtlama öncesi foliküler fazdır. Bu araç döngü uzunluğunuzdan luteal fazı çıkararak ve seçtiğiniz ± gün toleransını ekleyerek daha gerçekçi bir pencere sunar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>BBT 3/6 termal kayma kuralı neden önemlidir?</summary>
+          <p>Takvim tahminleri geçmişe dayalı olasılıklardır. BBT (sabah uyanır uyanmaz ölçülen bazal sıcaklık) ve servikal mukus takibi ise o döngüde yumurtlamanın gerçekten gerçekleşip gerçekleşmediğini biyolojik sinyallerle gösterir.</p>
+        </details>
+        <details class="faq-item">
+          <summary>PKOS'ta LH testleri neden birden fazla pozitif çıkabilir?</summary>
+          <p>PKOS'ta bazal LH seviyeleri yüksek olabildiği gibi folikül çatlamadan önce birden fazla hormon dalgalanması yaşanabilir. LH pozitifliğini BBT artışı ve doğurgan mukus ile doğrulamak yanlış zamanlama stresini azaltır.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bu hesaplayıcıdaki verilerim sunucuya gönderiliyor mu?</summary>
+          <p>Hayır. Bu sayfada harici analiz, çerez veya sunucu API'si yoktur. Tüm tarih ve döngü hesaplamaları yalnızca kendi tarayıcınızın belleğinde çalışır.</p>
+        </details>
+      </div>
+    </section>
+
+    <aside class="notice-box" role="note">
+      <strong>Tıbbi Sorumluluk Reddi (Non-SaMD):</strong> Sakin Döngü web hesaplayıcısı ve mobil uygulaması tıbbi cihaz (SaMD) değildir; hastalık tanısı, tedavisi veya gebelikten korunma (doğum kontrolü) amacıyla kullanılamaz. Hesaplanan tarihler istatistiksel ön tahmindir; tıbbi kararlar için kadın doğum uzmanınıza danışınız.
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© TA1DP • Sakin Döngü (<code>com.sakindongu.app</code>) — Geliştirici: Serdar Tunçel</span>
+      <div class="footer-links">
+        <a href="https://ta1dp.github.io/">TA1DP Ana Sayfa</a>
+        <a href="sakin-dongu-calculator-en.html">English Calculator</a>
+        <a href="sakin-dongu-doktor.html">Hekim &amp; Klinik QR</a>
+        <a href="sakin-dongu-indir.html">İndirme Hub'ı</a>
+        <a href="sakin-dongu-privacy.html">Gizlilik Politikası</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var MONTHS_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+
+      function parseYmd(str) {
+        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+        var p = str.split("-").map(Number);
+        return new Date(p[0], p[1] - 1, p[2], 12, 0, 0, 0);
+      }
+
+      function toYmd(date) {
+        var y = date.getFullYear();
+        var m = String(date.getMonth() + 1).padStart(2, "0");
+        var d = String(date.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function addDays(date, days) {
+        var d = new Date(date.getTime());
+        d.setDate(d.getDate() + days);
+        return d;
+      }
+
+      function diffDays(a, b) {
+        return Math.round((b.getTime() - a.getTime()) / 86400000);
+      }
+
+      function fmtDate(date) {
+        return date.getDate() + " " + MONTHS_TR[date.getMonth()] + " " + date.getFullYear();
+      }
+
+      function fmtShort(date) {
+        return date.getDate() + " " + MONTHS_TR[date.getMonth()];
+      }
+
+      function clamp(val, min, max, fallback) {
+        var n = parseInt(val, 10);
+        if (isNaN(n)) return fallback;
+        return Math.max(min, Math.min(max, n));
+      }
+
+      var lmpInput = document.getElementById("lmpInput");
+      var cycleRange = document.getElementById("cycleRange");
+      var cycleInput = document.getElementById("cycleInput");
+      var cycleDisplay = document.getElementById("cycleDisplay");
+      var lutealRange = document.getElementById("lutealRange");
+      var lutealInput = document.getElementById("lutealInput");
+      var lutealDisplay = document.getElementById("lutealDisplay");
+      var variabilitySelect = document.getElementById("variabilitySelect");
+      var folicStartInput = document.getElementById("folicStartInput");
+
+      var todayNoon = new Date();
+      todayNoon.setHours(12, 0, 0, 0);
+      lmpInput.value = toYmd(addDays(todayNoon, -10));
+      folicStartInput.value = lmpInput.value;
+
+      function updatePresetsUI(cycleLen) {
+        document.querySelectorAll("[data-cycle-preset]").forEach(function (btn) {
+          var p = parseInt(btn.getAttribute("data-cycle-preset"), 10);
+          btn.setAttribute("aria-pressed", p === cycleLen ? "true" : "false");
+        });
+      }
+
+      function calculateTool1() {
+        var lmp = parseYmd(lmpInput.value) || todayNoon;
+        var cycleLen = clamp(cycleInput.value, 21, 65, 28);
+        var lutealLen = clamp(lutealInput.value, 10, 16, 14);
+        var variab = clamp(variabilitySelect.value, 0, 7, 0);
+
+        cycleRange.value = cycleLen;
+        cycleInput.value = cycleLen;
+        cycleDisplay.textContent = cycleLen + " gün";
+
+        lutealRange.value = lutealLen;
+        lutealInput.value = lutealLen;
+        lutealDisplay.textContent = lutealLen + " gün";
+
+        updatePresetsUI(cycleLen);
+
+        var ovOffset = cycleLen - lutealLen;
+        var ovDate = addDays(lmp, ovOffset);
+        var ovStart = addDays(ovDate, -variab);
+        var ovEnd = addDays(ovDate, variab);
+
+        var fertStart = addDays(ovDate, -5 - variab);
+        var fertEnd = addDays(ovDate, 1 + variab);
+
+        var nextPeriod = addDays(lmp, cycleLen);
+        var nextStart = addDays(nextPeriod, -variab);
+        var nextEnd = addDays(nextPeriod, variab);
+
+        document.getElementById("resFertile").textContent = fmtShort(fertStart) + " – " + fmtDate(fertEnd);
+        document.getElementById("resFertileNote").textContent =
+          variab > 0
+            ? "±" + variab + " gün PKOS/düzensizlik payı dahil (" + (7 + variab * 2) + " günlük pencere)"
+            : "Yumurtlama öncesi 5 gün + yumurtlama sonrası 1 gün";
+
+        document.getElementById("resOvulation").textContent =
+          variab > 0 ? fmtShort(ovStart) + " – " + fmtShort(ovEnd) : fmtDate(ovDate);
+        document.getElementById("resOvulationDay").textContent =
+          "Tahmini Döngü Günü: " + (ovOffset + 1) + ". gün (Luteal faz: " + lutealLen + " gün)";
+
+        document.getElementById("resNextPeriod").textContent =
+          variab > 0 ? fmtShort(nextStart) + " – " + fmtDate(nextEnd) : fmtDate(nextPeriod);
+        document.getElementById("resNextPeriodNote").textContent =
+          cycleLen + " günlük döngü baz alındı";
+
+        // 90-Day Folic Acid Tracker
+        var folicStart = parseYmd(folicStartInput.value) || lmp;
+        var daysElapsed = diffDays(folicStart, todayNoon) + 1;
+        var clampedDay = Math.max(0, Math.min(90, daysElapsed));
+        var pct = Math.round((clampedDay / 90) * 100);
+
+        document.getElementById("folicProgressBadge").textContent =
+          daysElapsed < 1 ? "Başlangıç bekleniyor" : "Gün " + clampedDay + " / 90 (%" + pct + ")";
+        document.getElementById("folicProgressFill").style.width = pct + "%";
+        document.getElementById("folicProgressBarWrap").setAttribute("aria-valuenow", String(clampedDay));
+
+        var m30 = fmtDate(addDays(folicStart, 29));
+        var m60 = fmtDate(addDays(folicStart, 59));
+        var m90 = fmtDate(addDays(folicStart, 89));
+        document.getElementById("folicMilestones").innerHTML =
+          '<span class="milestone-pill"><strong>30. Gün:</strong> ' + m30 + '</span>' +
+          '<span class="milestone-pill"><strong>60. Gün:</strong> ' + m60 + '</span>' +
+          '<span class="milestone-pill"><strong>90. Gün (Oosit Hedefi):</strong> ' + m90 + '</span>';
+      }
+
+      lmpInput.addEventListener("input", calculateTool1);
+      folicStartInput.addEventListener("input", calculateTool1);
+      variabilitySelect.addEventListener("change", calculateTool1);
+
+      cycleRange.addEventListener("input", function () {
+        cycleInput.value = cycleRange.value;
+        calculateTool1();
+      });
+      cycleInput.addEventListener("change", calculateTool1);
+
+      lutealRange.addEventListener("input", function () {
+        lutealInput.value = lutealRange.value;
+        calculateTool1();
+        calculateTool2();
+      });
+      lutealInput.addEventListener("change", function () {
+        calculateTool1();
+        calculateTool2();
+      });
+
+      document.querySelectorAll("[data-cycle-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          cycleInput.value = btn.getAttribute("data-cycle-preset");
+          var vp = btn.getAttribute("data-var-preset");
+          if (vp !== null) variabilitySelect.value = vp;
+          calculateTool1();
+        });
+      });
+
+      // Tool 2: Multi-Cycle Variance Analyzer
+      var cycleInputs = Array.prototype.slice.call(document.querySelectorAll(".cycle-val"));
+      var lastComputedAvg = 42;
+
+      function calculateTool2() {
+        var vals = [];
+        cycleInputs.forEach(function (inp) {
+          var v = parseInt(inp.value, 10);
+          if (!isNaN(v) && v >= 15 && v <= 120) vals.push(v);
+        });
+
+        var countEl = document.getElementById("pdfCycleCount");
+        var avgEl = document.getElementById("pdfAvg");
+        var minMaxEl = document.getElementById("pdfMinMax");
+        var spreadEl = document.getElementById("pdfSpread");
+        var follEl = document.getElementById("pdfFollicular");
+        var noteEl = document.getElementById("pdfPatternNote");
+
+        if (vals.length < 2) {
+          countEl.textContent = vals.length + " döngü";
+          avgEl.textContent = "En az 2 döngü girin";
+          minMaxEl.textContent = "—";
+          spreadEl.textContent = "—";
+          follEl.textContent = "—";
+          noteEl.textContent = "Çoklu döngü varyansını hesaplamak için en az 2 döngü uzunluğu (15–120 gün) girin.";
+          return;
+        }
+
+        var sum = vals.reduce(function (a, b) { return a + b; }, 0);
+        var avg = sum / vals.length;
+        lastComputedAvg = Math.round(avg);
+        var minV = Math.min.apply(null, vals);
+        var maxV = Math.max.apply(null, vals);
+        var spread = maxV - minV;
+        var luteal = clamp(lutealInput.value, 10, 16, 14);
+        var folMin = Math.max(7, minV - luteal);
+        var folMax = Math.max(7, maxV - luteal);
+
+        countEl.textContent = vals.length + " döngü";
+        avgEl.textContent = avg.toFixed(1).replace(".", ",") + " gün";
+        minMaxEl.textContent = minV + " – " + maxV + " gün";
+        spreadEl.textContent = spread + " gün fark";
+        follEl.textContent = folMin + " – " + folMax + " gün";
+
+        if (spread <= 7 && maxV <= 35 && minV >= 21) {
+          noteEl.innerHTML = "<strong>Düzenli Örüntü:</strong> Döngüleriniz 21–35 gün aralığında ve fark ≤ 7 gün. BBT ve mukus takibiyle yumurtlama pencereniz oldukça öngörülebilirdir.";
+        } else if (spread <= 14 && maxV <= 40) {
+          noteEl.innerHTML = "<strong>Hafif-Orta Değişkenlik:</strong> " + spread + " günlük yayılım standart takvim tahminlerini şaşırtabilir. Servikal mukus ve BBT kayması takibi önerilir.";
+        } else {
+          noteEl.innerHTML = "<strong>Yüksek Değişkenlik / Uzun Döngü (PKOS Dostu Takip Önerilir):</strong> " + spread + " günlük yayılım ve " + maxV + " güne ulaşan döngülerde yumurtlama zamanı değişkendir. Semptotermal grafik ve Doktor PDF Raporu kadın doğum görüşmeniz için ideal özet sağlar.";
+        }
+      }
+
+      cycleInputs.forEach(function (inp) {
+        inp.addEventListener("input", calculateTool2);
+      });
+
+      document.getElementById("btnSampleRegular").addEventListener("click", function () {
+        var vals = [28, 29, 28, 30, "", ""];
+        cycleInputs.forEach(function (inp, i) { inp.value = vals[i]; });
+        calculateTool2();
+      });
+
+      document.getElementById("btnSamplePcos").addEventListener("click", function () {
+        var vals = [32, 44, 38, 52, "", ""];
+        cycleInputs.forEach(function (inp, i) { inp.value = vals[i]; });
+        calculateTool2();
+      });
+
+      document.getElementById("btnApplyAvgToCalc").addEventListener("click", function () {
+        var clamped = Math.max(21, Math.min(65, lastComputedAvg));
+        cycleInput.value = clamped;
+        cycleRange.value = clamped;
+        calculateTool1();
+        document.getElementById("tool1-heading").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      calculateTool1();
+      calculateTool2();
+    })();
+  </script>
+</body>
+</html>
