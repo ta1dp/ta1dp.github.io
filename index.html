@@ -6,6 +6,7 @@
   <title>TA1DP • Mobil Uygulamalar — Serdar Tunçel</title>
   <meta name="description" content="TA1DP (Serdar Tunçel) tarafından geliştirilen mobil uygulamalar: Sakin Döngü: Yumurtlama Takibi, Saha Dolabı &amp; Devre Takip ve CW Master &amp; Decoder. Detaylar ve gizlilik politikaları." />
   <link rel="canonical" href="https://ta1dp.github.io/" />
+  <meta name="google-site-verification" content="XknGsQ3H6MwnbXUenCBPY4Vm23-f8RCJBJVBBTzMquw" />
   <style>
     :root {
       --bg-canvas: #FAFAF8;
@@ -924,6 +925,10 @@
               Gizlilik Politikası
             </a>
           </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:0.82rem;color:var(--text-secondary);padding-top:2px;">
+            <a href="sakin-dongu-hesaplayici.html" data-direct-policy style="color:var(--sage-dark);font-weight:600;text-decoration:none;">PKOS Hesaplayıcı →</a>
+            <a href="sakin-dongu-doktor.html" data-direct-policy style="color:var(--sage-dark);font-weight:600;text-decoration:none;">Hekim &amp; Klinik QR →</a>
+          </div>
         </article>
 
         <!-- Proje 2 Kartı -->
@@ -1050,6 +1055,8 @@
     <div class="footer-inner">
       <span>© TA1DP • Mobil Uygulamalar — Geliştirici: Serdar Tunçel</span>
       <div class="footer-links">
+        <a href="sakin-dongu-hesaplayici.html">Sakin Döngü Hesaplayıcı</a>
+        <a href="sakin-dongu-doktor.html">Hekim &amp; Klinik QR</a>
         <a href="sakin-dongu-privacy.html">Sakin Döngü Gizlilik Politikası</a>
         <a href="privacy-policy.html">Saha Dolabı Gizlilik Politikası</a>
         <a href="cw-master-privacy.html">CW Master &amp; Decoder Gizlilik Politikası</a>
@@ -1075,6 +1082,10 @@
           summary: "Sadeleştirilmiş Calm Clinical White arayüzle bilimsel semptotermal yumurtlama ve PKOS dostu regl takibi. %100 cihaz içi ve şifreli.",
           policyUrl: "sakin-dongu-privacy.html",
           policyLabel: "Tam Gizlilik Politikasını Oku",
+          extraLinks: [
+            { label: "PKOS & Regl Hesaplayıcı", url: "sakin-dongu-hesaplayici.html" },
+            { label: "Hekim & Klinik QR Kartı", url: "sakin-dongu-doktor.html" }
+          ],
           otherProjectId: "saha-dolabi",
           otherProjectLabel: "Saha Dolabı & Devre Takip",
           features: [
@@ -1264,6 +1275,9 @@
               '<a class="btn btn-primary--' + t + '" href="' + escapeHtml(project.policyUrl) + '">' +
                 escapeHtml(project.policyLabel) + ' →' +
               '</a>' +
+              (project.extraLinks ? project.extraLinks.map(function (lnk) {
+                return '<a class="btn btn-ghost" href="' + escapeHtml(lnk.url) + '">' + escapeHtml(lnk.label) + '</a>';
+              }).join("") : '') +
               '<a class="btn btn-ghost" href="mailto:sertunreklam1@gmail.com?subject=' + encodeURIComponent(project.title + " — Destek / Gizlilik") + '">' +
                 'Geliştiriciyle İletişim' +
               '</a>' +
