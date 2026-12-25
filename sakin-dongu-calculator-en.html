@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCOS &amp; Irregular Period Ovulation Calculator | Sakin Döngü</title>
+  <meta name="description" content="Free client-side ovulation, fertile window, next period, 90-day folic acid, and multi-cycle variance calculator built for PCOS and irregular cycles (21–65 days). Zero server tracking." />
+  <link rel="canonical" href="https://ta1dp.github.io/sakin-dongu-calculator-en.html" />
+  <link rel="alternate" hreflang="en" href="https://ta1dp.github.io/sakin-dongu-calculator-en.html" />
+  <link rel="alternate" hreflang="tr" href="https://ta1dp.github.io/sakin-dongu-hesaplayici.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ta1dp.github.io/sakin-dongu-hesaplayici.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PCOS &amp; Irregular Period Ovulation Calculator | Sakin Döngü" />
+  <meta property="og:description" content="Supports 21–65 day cycles, editable luteal phase, multi-cycle variance analysis, and 90-day folic acid tracking. 100% in-browser privacy." />
+  <meta property="og:url" content="https://ta1dp.github.io/sakin-dongu-calculator-en.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is ovulation estimated in PCOS and irregular cycles?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard 28-day calculators assume ovulation always happens on Day 14, which fails for 35–65 day or PCOS cycles. Ovulation generally precedes the next period by your luteal phase length (typically 12–14 days). Combining BBT 3-over-6 thermal shift and cervical mucus tracking confirms ovulation biologically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the BBT 3-over-6 thermal shift rule?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In the symptothermal method, three consecutive waking basal body temperature (BBT) readings elevated above the highest of the previous six temperatures (reaching at least +0.2 °C / +0.4 °F by the third day) reflect progesterone rise and confirm ovulation retrospectively."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why can LH ovulation strips show multiple peaks in PCOS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "People with PCOS may have elevated baseline luteinizing hormone (LH) or experience multiple follicular surges before an egg is actually released. Pairing LH strips with BBT thermal shift and cervical mucus prevents mistaking a false LH surge for ovulation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my dates sent to any server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This calculator runs 100% inside your browser with zero external requests, zero analytics, and zero cloud storage. Dates you enter never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the calculator include a 90-day Folic Acid milestone tracker?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Human oocyte (egg) maturation takes roughly 90 days. Many clinicians recommend starting daily folic acid supplementation 1 to 3 months prior to trying to conceive. Always consult your physician for personalized dosing."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #FAFAF8;
+      --bg-card: #FFFFFF;
+      --bg-muted: #F4F6F5;
+      --border-subtle: #E8ECEA;
+      --border-strong: #D5DDD9;
+
+      --text-primary: #1E292B;
+      --text-secondary: #52606D;
+      --text-muted: #7B8794;
+
+      --sage-accent: #4B7A66;
+      --sage-dark: #2E5243;
+      --sage-soft: #EBF3EE;
+      --sage-border: #CFE0D6;
+
+      --amber-soft: #FEF7EC;
+      --amber-border: #F5DEC0;
+      --amber-dark: #6D4C1D;
+
+      --shadow-card: 0 2px 10px rgba(30, 41, 43, 0.04);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --focus-ring: 0 0 0 3px rgba(75, 122, 102, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; }
+    button, input, select { font-family: inherit; }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--sage-accent);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.015em;
+      display: block;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .top-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-muted);
+    }
+
+    .top-pill--sage {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      color: var(--sage-dark);
+    }
+
+    .top-pill--sage:hover {
+      background: #dfece5;
+      border-color: var(--sage-accent);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+      flex: 1;
+    }
+
+    .hero { margin-bottom: 26px; }
+
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 72ch;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .card--sage-top { border-top: 4px solid var(--sage-accent); }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.24rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--sage-border);
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      white-space: nowrap;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--sage-accent);
+      box-shadow: var(--focus-ring);
+      background: var(--bg-card);
+    }
+
+    .range-row { display: flex; align-items: center; gap: 12px; }
+    .range-row input[type="range"] { flex: 1; accent-color: var(--sage-accent); cursor: pointer; }
+    .range-num { width: 76px; text-align: center; font-weight: 700; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+
+    .chip-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--sage-border);
+      color: var(--sage-dark);
+      background: var(--sage-soft);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: var(--sage-accent);
+      border-color: var(--sage-accent);
+      color: #FFFFFF;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-box {
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .metric-box--highlight {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      grid-column: 1 / -1;
+    }
+
+    .metric-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .metric-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .metric-box--highlight .metric-value { color: var(--sage-dark); font-size: 1.24rem; }
+    .metric-note { font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px; }
+
+    .folic-box {
+      margin-top: 14px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border-subtle);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--sage-accent);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .milestones { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.8rem; color: var(--text-secondary); }
+    .milestone-pill {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cycle-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pdf-preview {
+      border: 1px solid var(--sage-border);
+      background: var(--bg-canvas);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .pdf-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--sage-border);
+    }
+
+    .pdf-preview-title { font-weight: 700; font-size: 0.94rem; color: var(--sage-dark); }
+
+    .pdf-rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pdf-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .pdf-stat span { display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+    .pdf-stat strong { font-size: 1rem; color: var(--text-primary); }
+
+    .pattern-banner {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-dark);
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .svg-wrap {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    .guide-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .guide-list li {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    .guide-list strong { color: var(--text-primary); }
+
+    .cta-card {
+      background: linear-gradient(135deg, #EBF3EE 0%, #FFFFFF 65%);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .cta-copy { max-width: 60ch; }
+    .cta-copy h2 { margin: 0 0 6px; font-size: 1.28rem; color: var(--sage-dark); }
+    .cta-copy p { margin: 0; color: var(--text-secondary); font-size: 0.95rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--sage-accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--sage-dark); }
+    .btn-ghost { background: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary); }
+    .btn-ghost:hover { background: var(--bg-muted); }
+
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    details.faq-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      padding: 14px 16px;
+    }
+    details.faq-item summary { font-weight: 700; font-size: 0.96rem; cursor: pointer; color: var(--text-primary); }
+    details.faq-item p { margin: 10px 0 0; font-size: 0.91rem; color: var(--text-secondary); }
+
+    .notice-box {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-dark);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--text-primary); text-decoration: underline; }
+
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) {
+      .container { padding: 22px 16px 40px; }
+      .card, .cta-card { padding: 18px; }
+      .results-grid, .pdf-rows { grid-template-columns: 1fr; }
+      .cycle-inputs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://ta1dp.github.io/" class="brand" aria-label="Sakin Döngü — TA1DP Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c4.5-3.5 7-7.4 7-11.2A7 7 0 0 0 5 9.8C5 13.6 7.5 17.5 12 21Z"></path>
+            <path d="M12 13V7"></path>
+            <path d="M9.5 9.5 12 7l2.5 2.5"></path>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Sakin Döngü</span>
+          <span class="brand-sub">PCOS &amp; Symptothermal Cycle Tools</span>
+        </span>
+      </a>
+
+      <nav class="topbar-links" aria-label="Page navigation">
+        <a class="top-pill" href="sakin-dongu-doktor.html">Clinician &amp; QR Card</a>
+        <a class="top-pill" href="sakin-dongu-indir.html">Download Hub</a>
+        <a class="top-pill" href="sakin-dongu-privacy.html">Privacy Policy</a>
+        <a class="top-pill top-pill--sage" href="sakin-dongu-hesaplayici.html" hreflang="tr" lang="tr">Türkçe (TR)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="trust-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        100% In-Browser — Dates you enter are never sent to any server
+      </div>
+      <h1>PCOS &amp; Irregular Period Ovulation Calculator</h1>
+      <p>
+        Unlike standard 28-day estimators, this science-grounded tool supports <strong>21–65 day long or variable cycles</strong>, an editable luteal phase (10–16 days), multi-cycle variance analysis, and a 90-day folic acid milestone tracker.
+      </p>
+    </section>
+
+    <!-- TOOL 1 -->
+    <section class="card card--sage-top" aria-labelledby="tool1-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="tool1-heading">1. Ovulation, Fertile Window &amp; 90-Day Folic Acid Calculator</h2>
+          <p class="section-sub">Enter your last period start date and cycle length; all estimates compute locally on your device.</p>
+        </div>
+        <span class="badge">21–65 Day PCOS Support</span>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <div class="field">
+            <label for="lmpInput">First Day of Last Period (Cycle Day 1)</label>
+            <input type="date" id="lmpInput" class="input" />
+          </div>
+
+          <div class="field">
+            <label for="cycleInput">
+              <span>Expected / Average Cycle Length</span>
+              <span id="cycleDisplay" class="badge">28 days</span>
+            </label>
+            <div class="range-row">
+              <input type="range" id="cycleRange" min="21" max="65" value="28" aria-label="Cycle length slider" />
+              <input type="number" id="cycleInput" class="input range-num" min="21" max="65" value="28" />
+            </div>
+            <div class="preset-row" role="group" aria-label="Quick cycle length presets">
+              <button type="button" class="chip-btn" data-cycle-preset="28" data-var-preset="0" aria-pressed="true">28 days (Classic)</button>
+              <button type="button" class="chip-btn" data-cycle-preset="35" data-var-preset="3" aria-pressed="false">35 days (Long)</button>
+              <button type="button" class="chip-btn" data-cycle-preset="45" data-var-preset="5" aria-pressed="false">45 days (PCOS)</button>
+              <button type="button" class="chip-btn" data-cycle-preset="55" data-var-preset="6" aria-pressed="false">55 days (Late Ovulation)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="lutealInput">
+              <span>Optional Luteal Phase Length</span>
+              <span id="lutealDisplay" class="badge">14 days (default)</span>
+            </label>
+            <div class="range-row">
+              <input type="range" id="lutealRange" min="10" max="16" value="14" aria-label="Luteal phase length" />
+              <input type="number" id="lutealInput" class="input range-num" min="10" max="16" value="14" />
+            </div>
+            <p class="field-hint">The post-ovulatory luteal phase is typically consistent at 12–14 days (editable 10–16).</p>
+          </div>
+
+          <div class="field">
+            <label for="variabilitySelect">Irregular Cycle Variability (± Days Margin)</label>
+            <select id="variabilitySelect" class="input">
+              <option value="0">±0 days (Regular cycle)</option>
+              <option value="2">±2 days (Mild variability)</option>
+              <option value="4">±4 days (Irregular / PCOS range)</option>
+              <option value="6">±6 days (Wide PCOS window)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="folicStartInput">Folic Acid Routine Start Date (90-Day Goal)</label>
+            <input type="date" id="folicStartInput" class="input" />
+            <p class="field-hint">Defaults to your last period date if unchanged. Oocyte maturation spans ~90 days.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="results-grid" aria-live="polite">
+            <div class="metric-box metric-box--highlight">
+              <span class="metric-label">Estimated Fertile Window</span>
+              <div class="metric-value" id="resFertile">—</div>
+              <div class="metric-note" id="resFertileNote">—</div>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">Estimated Ovulation</span>
+              <div class="metric-value" id="resOvulation">—</div>
+              <div class="metric-note" id="resOvulationDay">—</div>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">Next Expected Period</span>
+              <div class="metric-value" id="resNextPeriod">—</div>
+              <div class="metric-note" id="resNextPeriodNote">—</div>
+            </div>
+          </div>
+
+          <div class="folic-box" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.93rem;">90-Day Folic Acid Milestone Tracker</strong>
+              <span class="badge" id="folicProgressBadge">Day 1 / 90</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="90" aria-valuenow="1" id="folicProgressBarWrap">
+              <div class="progress-fill" id="folicProgressFill"></div>
+            </div>
+            <div class="milestones" id="folicMilestones"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 2 -->
+    <section class="card" aria-labelledby="tool2-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="tool2-heading">2. Multi-Cycle Variance &amp; PCOS Pattern Analyzer</h2>
+          <p class="section-sub">Enter 2 to 6 past cycle lengths (in days) to inspect spread, irregularity, and what Sakin Döngü's Doctor PDF summarizes.</p>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="chip-btn" id="btnSampleRegular">Regular Sample (28-29-28-30)</button>
+          <button type="button" class="chip-btn" id="btnSamplePcos">PCOS Sample (32-44-38-52)</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="cycle-inputs-grid" id="multiCycleGrid">
+            <div class="field">
+              <label for="c1">Cycle 1 (days)</label>
+              <input type="number" id="c1" class="input cycle-val" min="15" max="120" value="32" placeholder="e.g. 32" />
+            </div>
+            <div class="field">
+              <label for="c2">Cycle 2 (days)</label>
+              <input type="number" id="c2" class="input cycle-val" min="15" max="120" value="44" placeholder="e.g. 44" />
+            </div>
+            <div class="field">
+              <label for="c3">Cycle 3 (days)</label>
+              <input type="number" id="c3" class="input cycle-val" min="15" max="120" value="38" placeholder="e.g. 38" />
+            </div>
+            <div class="field">
+              <label for="c4">Cycle 4 (days)</label>
+              <input type="number" id="c4" class="input cycle-val" min="15" max="120" value="52" placeholder="e.g. 52" />
+            </div>
+            <div class="field">
+              <label for="c5">Cycle 5 (optional)</label>
+              <input type="number" id="c5" class="input cycle-val" min="15" max="120" value="" placeholder="e.g. 41" />
+            </div>
+            <div class="field">
+              <label for="c6">Cycle 6 (optional)</label>
+              <input type="number" id="c6" class="input cycle-val" min="15" max="120" value="" placeholder="e.g. 36" />
+            </div>
+          </div>
+          <p class="field-hint" style="margin-top:10px;">Enter at least 2 cycles (15–120 days). You can apply your computed average directly to the calculator above.</p>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn btn-ghost" id="btnApplyAvgToCalc" style="padding:9px 14px;font-size:0.84rem;">
+              Apply Average to Calculator Above ↑
+            </button>
+          </div>
+        </div>
+
+        <div class="pdf-preview" aria-live="polite">
+          <div class="pdf-preview-head">
+            <span class="pdf-preview-title">Sakin Döngü — Doctor PDF Report Preview</span>
+            <span class="badge" id="pdfCycleCount">4 cycles</span>
+          </div>
+
+          <div class="pdf-rows">
+            <div class="pdf-stat">
+              <span>Average Cycle Length</span>
+              <strong id="pdfAvg">41.5 days</strong>
+            </div>
+            <div class="pdf-stat">
+              <span>Shortest – Longest</span>
+              <strong id="pdfMinMax">32 – 52 days</strong>
+            </div>
+            <div class="pdf-stat">
+              <span>Cycle Spread (Variance)</span>
+              <strong id="pdfSpread">20 days</strong>
+            </div>
+            <div class="pdf-stat">
+              <span>Est. Follicular Phase Range</span>
+              <strong id="pdfFollicular">18 – 38 days</strong>
+            </div>
+          </div>
+
+          <div class="pattern-banner" id="pdfPatternNote">—</div>
+          <p class="field-hint" style="margin-top:10px;">
+            <strong>Full in-app Doctor PDF also includes:</strong> BBT 3-over-6 thermal shift charts, cervical mucus transitions, LH strip peaks, cramp/mood symptom patterns, and 90-day folic acid adherence.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL GUIDE -->
+    <section class="card" aria-labelledby="guide-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="guide-heading">Biological Confirmation: BBT 3-over-6 Rule &amp; LH Strips in PCOS</h2>
+          <p class="section-sub">Why calendar math or LH strips alone can mislead when cycles vary.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="svg-wrap">
+          <svg viewBox="0 0 520 220" width="100%" height="auto" role="img" aria-label="BBT 3-over-6 Thermal Shift Chart showing 6 baseline temperatures followed by 3 elevated post-ovulation readings">
+            <rect x="0" y="0" width="520" height="220" rx="10" fill="#FFFFFF" />
+            <line x1="48" y1="40" x2="495" y2="40" stroke="#E8ECEA" stroke-width="1" />
+            <line x1="48" y1="80" x2="495" y2="80" stroke="#E8ECEA" stroke-width="1" />
+            <line x1="48" y1="120" x2="495" y2="120" stroke="#E8ECEA" stroke-width="1" />
+            <line x1="48" y1="160" x2="495" y2="160" stroke="#E8ECEA" stroke-width="1" />
+            <text x="10" y="44" font-size="11" fill="#7B8794">36.9°C</text>
+            <text x="10" y="84" font-size="11" fill="#7B8794">36.7°C</text>
+            <text x="10" y="124" font-size="11" fill="#7B8794">36.5°C</text>
+            <text x="10" y="164" font-size="11" fill="#7B8794">36.3°C</text>
+
+            <line x1="48" y1="108" x2="495" y2="108" stroke="#4B7A66" stroke-width="1.8" stroke-dasharray="6,4" />
+            <text x="54" y="102" font-size="10.5" font-weight="700" fill="#2E5243">Coverline (Highest of prior 6 readings: 36.55°C)</text>
+
+            <line x1="305" y1="24" x2="305" y2="180" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,4" />
+            <rect x="258" y="12" width="94" height="20" rx="10" fill="#FEF7EC" stroke="#F5DEC0" />
+            <text x="305" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#6D4C1D">Ovulation</text>
+
+            <polyline fill="none" stroke="#1E292B" stroke-width="2.4" points="65,148 105,136 145,152 185,126 225,140 265,118 305,128 345,84 385,72 425,64 465,68" />
+
+            <circle cx="65" cy="148" r="4.5" fill="#7B8794" />
+            <circle cx="105" cy="136" r="4.5" fill="#7B8794" />
+            <circle cx="145" cy="152" r="4.5" fill="#7B8794" />
+            <circle cx="185" cy="126" r="4.5" fill="#7B8794" />
+            <circle cx="225" cy="140" r="4.5" fill="#7B8794" />
+            <circle cx="265" cy="118" r="4.5" fill="#7B8794" />
+            <circle cx="305" cy="128" r="4.5" fill="#7B8794" />
+
+            <circle cx="345" cy="84" r="5.5" fill="#4B7A66" stroke="#FFFFFF" stroke-width="1.5" />
+            <circle cx="385" cy="72" r="5.5" fill="#4B7A66" stroke="#FFFFFF" stroke-width="1.5" />
+            <circle cx="425" cy="64" r="5.5" fill="#4B7A66" stroke="#FFFFFF" stroke-width="1.5" />
+            <circle cx="465" cy="68" r="4.5" fill="#4B7A66" />
+
+            <text x="165" y="196" text-anchor="middle" font-size="11" fill="#52606D">6 baseline temps (Follicular)</text>
+            <text x="405" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#2E5243">3 days ≥ +0.2°C shift (Luteal Confirmed)</text>
+          </svg>
+        </div>
+
+        <ul class="guide-list">
+          <li>
+            <strong>BBT 3-over-6 Thermal Shift:</strong> Post-ovulatory progesterone warms your resting body temperature by 0.2–0.5 °C. Three consecutive elevated readings above the previous six confirm ovulation occurred.
+          </li>
+          <li>
+            <strong>Multiple LH Peaks in PCOS:</strong> In PCOS, the body may attempt follicular maturation multiple times before releasing an egg. An LH strip can turn positive without a subsequent BBT shift.
+          </li>
+          <li>
+            <strong>Symptothermal Synthesis:</strong> Sakin Döngü combines BBT shifts, cervical mucus quality, and LH strips—with zero cloud accounts—to help you spot real ovulation vs. false surges.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GOOGLE PLAY CTA -->
+    <section class="cta-card" aria-label="Download Sakin Döngü Android App">
+      <div class="cta-copy">
+        <h2>Keep Your Cycle &amp; Fertility Data 100% On Your Phone</h2>
+        <p>
+          Chart BBT 3-over-6 shifts, track LH strips with a 2-hour prep timer, export a 1-tap <strong>Doctor PDF Report</strong>, and back up locally with AES-256-GCM encrypted <code>.sakinbackup</code> files.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.sakindongu.app&listing=pkos-reels&referrer=utm_source%3Dta1dp_web%26utm_medium%3Dcalculator%26utm_campaign%3Den_tool" target="_blank" rel="noopener noreferrer">
+          Get Sakin Döngü on Google Play →
+        </a>
+        <a class="btn btn-ghost" href="sakin-dongu-doktor.html">Clinician &amp; QR Card</a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card" aria-labelledby="faq-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <p class="section-sub">Understanding PCOS cycle math, symptothermal tracking, and local-first privacy.</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How is ovulation estimated in PCOS and irregular cycles?</summary>
+          <p>Standard 28-day calculators lock ovulation to Day 14. In 35–65 day cycles, the luteal phase usually stays around 12–14 days while the pre-ovulatory follicular phase stretches. Subtracting your luteal phase from your expected cycle length—and adding a variability margin—gives a much more realistic window.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the BBT 3-over-6 thermal shift rule?</summary>
+          <p>It is the clinical symptothermal standard: three consecutive waking temperatures higher than the previous six baseline temperatures confirm that progesterone has risen after ovulation.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why can LH ovulation strips show multiple peaks in PCOS?</summary>
+          <p>Elevated baseline LH or repeated follicular attempts in PCOS can trigger positive LH strips without egg release. Confirming with cervical mucus and BBT thermal shift prevents misreading false peaks.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are my dates sent to any server?</summary>
+          <p>No. This page makes zero external analytics or API requests. Every calculation runs strictly inside your browser's memory.</p>
+        </details>
+      </div>
+    </section>
+
+    <aside class="notice-box" role="note">
+      <strong>Medical Disclaimer (Non-SaMD):</strong> Sakin Döngü and this web calculator are educational tracking tools, not a medical device (SaMD). They do not provide medical diagnosis or treatment and must not be used as contraception or birth control. Consult a qualified clinician for medical advice.
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© TA1DP • Sakin Döngü (<code>com.sakindongu.app</code>) — Developer: Serdar Tunçel</span>
+      <div class="footer-links">
+        <a href="https://ta1dp.github.io/">TA1DP Home</a>
+        <a href="sakin-dongu-hesaplayici.html">Türkçe Hesaplayıcı</a>
+        <a href="sakin-dongu-doktor.html">Clinician &amp; QR Card</a>
+        <a href="sakin-dongu-indir.html">Download Hub</a>
+        <a href="sakin-dongu-privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      function parseYmd(str) {
+        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+        var p = str.split("-").map(Number);
+        return new Date(p[0], p[1] - 1, p[2], 12, 0, 0, 0);
+      }
+
+      function toYmd(date) {
+        var y = date.getFullYear();
+        var m = String(date.getMonth() + 1).padStart(2, "0");
+        var d = String(date.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function addDays(date, days) {
+        var d = new Date(date.getTime());
+        d.setDate(d.getDate() + days);
+        return d;
+      }
+
+      function diffDays(a, b) {
+        return Math.round((b.getTime() - a.getTime()) / 86400000);
+      }
+
+      function fmtDate(date) {
+        return MONTHS_EN[date.getMonth()] + " " + date.getDate() + ", " + date.getFullYear();
+      }
+
+      function fmtShort(date) {
+        return MONTHS_EN[date.getMonth()] + " " + date.getDate();
+      }
+
+      function clamp(val, min, max, fallback) {
+        var n = parseInt(val, 10);
+        if (isNaN(n)) return fallback;
+        return Math.max(min, Math.min(max, n));
+      }
+
+      var lmpInput = document.getElementById("lmpInput");
+      var cycleRange = document.getElementById("cycleRange");
+      var cycleInput = document.getElementById("cycleInput");
+      var cycleDisplay = document.getElementById("cycleDisplay");
+      var lutealRange = document.getElementById("lutealRange");
+      var lutealInput = document.getElementById("lutealInput");
+      var lutealDisplay = document.getElementById("lutealDisplay");
+      var variabilitySelect = document.getElementById("variabilitySelect");
+      var folicStartInput = document.getElementById("folicStartInput");
+
+      var todayNoon = new Date();
+      todayNoon.setHours(12, 0, 0, 0);
+      lmpInput.value = toYmd(addDays(todayNoon, -10));
+      folicStartInput.value = lmpInput.value;
+
+      function updatePresetsUI(cycleLen) {
+        document.querySelectorAll("[data-cycle-preset]").forEach(function (btn) {
+          var p = parseInt(btn.getAttribute("data-cycle-preset"), 10);
+          btn.setAttribute("aria-pressed", p === cycleLen ? "true" : "false");
+        });
+      }
+
+      function calculateTool1() {
+        var lmp = parseYmd(lmpInput.value) || todayNoon;
+        var cycleLen = clamp(cycleInput.value, 21, 65, 28);
+        var lutealLen = clamp(lutealInput.value, 10, 16, 14);
+        var variab = clamp(variabilitySelect.value, 0, 7, 0);
+
+        cycleRange.value = cycleLen;
+        cycleInput.value = cycleLen;
+        cycleDisplay.textContent = cycleLen + " days";
+
+        lutealRange.value = lutealLen;
+        lutealInput.value = lutealLen;
+        lutealDisplay.textContent = lutealLen + " days";
+
+        updatePresetsUI(cycleLen);
+
+        var ovOffset = cycleLen - lutealLen;
+        var ovDate = addDays(lmp, ovOffset);
+        var ovStart = addDays(ovDate, -variab);
+        var ovEnd = addDays(ovDate, variab);
+
+        var fertStart = addDays(ovDate, -5 - variab);
+        var fertEnd = addDays(ovDate, 1 + variab);
+
+        var nextPeriod = addDays(lmp, cycleLen);
+        var nextStart = addDays(nextPeriod, -variab);
+        var nextEnd = addDays(nextPeriod, variab);
+
+        document.getElementById("resFertile").textContent = fmtShort(fertStart) + " – " + fmtDate(fertEnd);
+        document.getElementById("resFertileNote").textContent =
+          variab > 0
+            ? "Includes ±" + variab + " day PCOS/irregularity margin (" + (7 + variab * 2) + "-day window)"
+            : "5 days prior to ovulation + 1 day after";
+
+        document.getElementById("resOvulation").textContent =
+          variab > 0 ? fmtShort(ovStart) + " – " + fmtShort(ovEnd) : fmtDate(ovDate);
+        document.getElementById("resOvulationDay").textContent =
+          "Est. Cycle Day " + (ovOffset + 1) + " (Luteal phase: " + lutealLen + " days)";
+
+        document.getElementById("resNextPeriod").textContent =
+          variab > 0 ? fmtShort(nextStart) + " – " + fmtDate(nextEnd) : fmtDate(nextPeriod);
+        document.getElementById("resNextPeriodNote").textContent =
+          "Based on " + cycleLen + "-day cycle";
+
+        var folicStart = parseYmd(folicStartInput.value) || lmp;
+        var daysElapsed = diffDays(folicStart, todayNoon) + 1;
+        var clampedDay = Math.max(0, Math.min(90, daysElapsed));
+        var pct = Math.round((clampedDay / 90) * 100);
+
+        document.getElementById("folicProgressBadge").textContent =
+          daysElapsed < 1 ? "Waiting for start date" : "Day " + clampedDay + " / 90 (" + pct + "%)";
+        document.getElementById("folicProgressFill").style.width = pct + "%";
+        document.getElementById("folicProgressBarWrap").setAttribute("aria-valuenow", String(clampedDay));
+
+        var m30 = fmtDate(addDays(folicStart, 29));
+        var m60 = fmtDate(addDays(folicStart, 59));
+        var m90 = fmtDate(addDays(folicStart, 89));
+        document.getElementById("folicMilestones").innerHTML =
+          '<span class="milestone-pill"><strong>Day 30:</strong> ' + m30 + '</span>' +
+          '<span class="milestone-pill"><strong>Day 60:</strong> ' + m60 + '</span>' +
+          '<span class="milestone-pill"><strong>Day 90 (Oocyte Goal):</strong> ' + m90 + '</span>';
+      }
+
+      lmpInput.addEventListener("input", calculateTool1);
+      folicStartInput.addEventListener("input", calculateTool1);
+      variabilitySelect.addEventListener("change", calculateTool1);
+
+      cycleRange.addEventListener("input", function () {
+        cycleInput.value = cycleRange.value;
+        calculateTool1();
+      });
+      cycleInput.addEventListener("change", calculateTool1);
+
+      lutealRange.addEventListener("input", function () {
+        lutealInput.value = lutealRange.value;
+        calculateTool1();
+        calculateTool2();
+      });
+      lutealInput.addEventListener("change", function () {
+        calculateTool1();
+        calculateTool2();
+      });
+
+      document.querySelectorAll("[data-cycle-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          cycleInput.value = btn.getAttribute("data-cycle-preset");
+          var vp = btn.getAttribute("data-var-preset");
+          if (vp !== null) variabilitySelect.value = vp;
+          calculateTool1();
+        });
+      });
+
+      // Tool 2
+      var cycleInputs = Array.prototype.slice.call(document.querySelectorAll(".cycle-val"));
+      var lastComputedAvg = 42;
+
+      function calculateTool2() {
+        var vals = [];
+        cycleInputs.forEach(function (inp) {
+          var v = parseInt(inp.value, 10);
+          if (!isNaN(v) && v >= 15 && v <= 120) vals.push(v);
+        });
+
+        var countEl = document.getElementById("pdfCycleCount");
+        var avgEl = document.getElementById("pdfAvg");
+        var minMaxEl = document.getElementById("pdfMinMax");
+        var spreadEl = document.getElementById("pdfSpread");
+        var follEl = document.getElementById("pdfFollicular");
+        var noteEl = document.getElementById("pdfPatternNote");
+
+        if (vals.length < 2) {
+          countEl.textContent = vals.length + " cycles";
+          avgEl.textContent = "Enter at least 2 cycles";
+          minMaxEl.textContent = "—";
+          spreadEl.textContent = "—";
+          follEl.textContent = "—";
+          noteEl.textContent = "Enter at least 2 cycle lengths (15–120 days) to analyze multi-cycle variance.";
+          return;
+        }
+
+        var sum = vals.reduce(function (a, b) { return a + b; }, 0);
+        var avg = sum / vals.length;
+        lastComputedAvg = Math.round(avg);
+        var minV = Math.min.apply(null, vals);
+        var maxV = Math.max.apply(null, vals);
+        var spread = maxV - minV;
+        var luteal = clamp(lutealInput.value, 10, 16, 14);
+        var folMin = Math.max(7, minV - luteal);
+        var folMax = Math.max(7, maxV - luteal);
+
+        countEl.textContent = vals.length + " cycles";
+        avgEl.textContent = avg.toFixed(1) + " days";
+        minMaxEl.textContent = minV + " – " + maxV + " days";
+        spreadEl.textContent = spread + " days spread";
+        follEl.textContent = folMin + " – " + folMax + " days";
+
+        if (spread <= 7 && maxV <= 35 && minV >= 21) {
+          noteEl.innerHTML = "<strong>Regular Pattern:</strong> Cycles stay within 21–35 days with ≤ 7 days variance. Pairing BBT and mucus helps pinpoint ovulation accurately.";
+        } else if (spread <= 14 && maxV <= 40) {
+          noteEl.innerHTML = "<strong>Mild-to-Moderate Variability:</strong> A " + spread + "-day spread can trip up simple calendar apps. Tracking cervical mucus and BBT thermal shift is recommended.";
+        } else {
+          noteEl.innerHTML = "<strong>High Variability / Long Cycle (PCOS-Friendly Tracking Recommended):</strong> With a " + spread + "-day spread up to " + maxV + " days, ovulation shifts significantly. Symptothermal charting + Doctor PDF export gives your OB/GYN clear multi-cycle context.";
+        }
+      }
+
+      cycleInputs.forEach(function (inp) {
+        inp.addEventListener("input", calculateTool2);
+      });
+
+      document.getElementById("btnSampleRegular").addEventListener("click", function () {
+        var vals = [28, 29, 28, 30, "", ""];
+        cycleInputs.forEach(function (inp, i) { inp.value = vals[i]; });
+        calculateTool2();
+      });
+
+      document.getElementById("btnSamplePcos").addEventListener("click", function () {
+        var vals = [32, 44, 38, 52, "", ""];
+        cycleInputs.forEach(function (inp, i) { inp.value = vals[i]; });
+        calculateTool2();
+      });
+
+      document.getElementById("btnApplyAvgToCalc").addEventListener("click", function () {
+        var clamped = Math.max(21, Math.min(65, lastComputedAvg));
+        cycleInput.value = clamped;
+        cycleRange.value = clamped;
+        calculateTool1();
+        document.getElementById("tool1-heading").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      calculateTool1();
+      calculateTool2();
+    })();
+  </script>
+</body>
+</html>
