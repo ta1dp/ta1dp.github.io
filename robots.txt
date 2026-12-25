@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ta1dp.github.io/sitemap.xml
