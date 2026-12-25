@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakin Döngü İndir &amp; Ücretsiz PKOS Araçları | Bağlantı Merkezi</title>
+  <meta name="description" content="Sakin Döngü Android uygulaması (Google Play), PKOS yumurtlama hesaplayıcı (TR/EN), hekim QR kartı ve cihaz içi gizlilik politikası resmi bağlantıları." />
+  <link rel="canonical" href="https://ta1dp.github.io/sakin-dongu-indir.html" />
+  <style>
+    :root {
+      --bg-canvas: #FAFAF8;
+      --bg-card: #FFFFFF;
+      --bg-muted: #F4F6F5;
+      --border-subtle: #E8ECEA;
+      --border-strong: #D5DDD9;
+
+      --text-primary: #1E292B;
+      --text-secondary: #52606D;
+      --text-muted: #7B8794;
+
+      --sage-accent: #4B7A66;
+      --sage-dark: #2E5243;
+      --sage-soft: #EBF3EE;
+      --sage-border: #CFE0D6;
+
+      --shadow-card: 0 2px 10px rgba(30, 41, 43, 0.04);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --focus-ring: 0 0 0 3px rgba(75, 122, 102, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 40px;
+    }
+
+    :focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+    .hub {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--sage-accent);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .profile-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .profile-card p {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-dark);
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--sage-border);
+      background: #FFFFFF;
+    }
+
+    .link-btn--primary {
+      background: var(--sage-accent);
+      border-color: var(--sage-accent);
+      color: #FFFFFF;
+    }
+
+    .link-btn--primary:hover {
+      background: var(--sage-dark);
+      border-color: var(--sage-dark);
+    }
+
+    .link-btn-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .link-btn-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .link-btn--primary .link-btn-sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .arrow {
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .hub-footer {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .hub-footer a {
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .hub-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="hub">
+    <section class="profile-card">
+      <div class="avatar" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21c4.5-3.5 7-7.4 7-11.2A7 7 0 0 0 5 9.8C5 13.6 7.5 17.5 12 21Z"></path>
+          <path d="M12 13V7"></path>
+          <path d="M9.5 9.5 12 7l2.5 2.5"></path>
+        </svg>
+      </div>
+      <h1>Sakin Döngü</h1>
+      <p>PKOS &amp; düzensiz döngü dostu, %100 cihaz içi semptotermal yumurtlama ve regl takibi.</p>
+      <div class="pill-row">
+        <span class="pill">%100 Cihaz İçi</span>
+        <span class="pill">Ücretsiz</span>
+        <span class="pill">PKOS &amp; BBT 3/6</span>
+      </div>
+    </section>
+
+    <a class="link-btn link-btn--primary" href="https://play.google.com/store/apps/details?id=com.sakindongu.app&listing=pkos-reels&referrer=utm_source%3Dsocial_bio%26utm_medium%3Dlink_hub%26utm_campaign%3Dorganic" target="_blank" rel="noopener noreferrer">
+      <span>
+        <span class="link-btn-title">Google Play'den Ücretsiz İndir</span>
+        <span class="link-btn-sub">Android • BBT 3/6, Doktor PDF &amp; AES-256 Şifreli Yedek</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="link-btn" href="sakin-dongu-hesaplayici.html">
+      <span>
+        <span class="link-btn-title">PKOS &amp; Düzensiz Döngü Hesaplayıcı (TR)</span>
+        <span class="link-btn-sub">21–65 gün, çoklu döngü varyans analizi &amp; 90 gün folik asit</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="link-btn" href="sakin-dongu-calculator-en.html" hreflang="en">
+      <span>
+        <span class="link-btn-title">PCOS Ovulation Calculator (English)</span>
+        <span class="link-btn-sub">100% in-browser calculator &amp; multi-cycle analyzer</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="link-btn" href="sakin-dongu-doktor.html">
+      <span>
+        <span class="link-btn-title">Kadın Doğum, Ebe &amp; Diyetisyen QR Kartı</span>
+        <span class="link-btn-sub">Klinik bilgilendirme &amp; yazdırılabilir A5 QR kartı</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="link-btn" href="sakin-dongu-privacy.html">
+      <span>
+        <span class="link-btn-title">Gizlilik Politikası (KVKK &amp; GDPR)</span>
+        <span class="link-btn-sub">Sıfır bulut, yerel SQLite &amp; şeffaf izin beyanı</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <footer class="hub-footer">
+      Tıbbi cihaz (SaMD) veya doğum kontrol yöntemi değildir.<br />
+      <a href="https://ta1dp.github.io/">TA1DP • Geliştirici Ana Sayfası</a> • <code>com.sakindongu.app</code>
+    </footer>
+  </main>
+</body>
+</html>
