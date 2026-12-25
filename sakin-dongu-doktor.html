@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kadın Doğum Uzmanları, Ebeler ve PKOS Diyetisyenleri İçin Bilgi &amp; Klinik QR Kartı | Sakin Döngü</title>
+  <meta name="description" content="Sakin Döngü (com.sakindongu.app) hekim, ebe ve PKOS diyetisyeni bilgi merkezi. %100 cihaz içi hasta mahremiyeti, tek tık Doktor PDF Raporu ve yazdırılabilir A5 Klinik QR Kartı." />
+  <link rel="canonical" href="https://ta1dp.github.io/sakin-dongu-doktor.html" />
+  <style>
+    :root {
+      --bg-canvas: #FAFAF8;
+      --bg-card: #FFFFFF;
+      --bg-muted: #F4F6F5;
+      --border-subtle: #E8ECEA;
+      --border-strong: #D5DDD9;
+
+      --text-primary: #1E292B;
+      --text-secondary: #52606D;
+      --text-muted: #7B8794;
+
+      --sage-accent: #4B7A66;
+      --sage-dark: #2E5243;
+      --sage-soft: #EBF3EE;
+      --sage-border: #CFE0D6;
+
+      --amber-soft: #FEF7EC;
+      --amber-border: #F5DEC0;
+      --amber-dark: #6D4C1D;
+
+      --shadow-card: 0 2px 10px rgba(30, 41, 43, 0.04);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --focus-ring: 0 0 0 3px rgba(75, 122, 102, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; }
+    button { font-family: inherit; }
+    :focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--sage-accent);
+    }
+
+    .brand-title { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.015em; display: block; line-height: 1.25; }
+    .brand-sub { font-size: 0.8rem; color: var(--text-secondary); display: block; }
+
+    .topbar-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .top-pill:hover { border-color: var(--border-strong); color: var(--text-primary); background: var(--bg-muted); }
+
+    .lang-toggle {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      color: var(--sage-dark);
+    }
+    .lang-toggle:hover { background: #dfece5; border-color: var(--sage-accent); }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+      flex: 1;
+    }
+
+    .hero { margin-bottom: 26px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+    }
+    .hero p { margin: 0; max-width: 74ch; color: var(--text-secondary); font-size: 1rem; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .card h2 { margin: 0 0 12px; font-size: 1.2rem; letter-spacing: -0.015em; }
+
+    .info-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .info-list li {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .info-list strong { color: var(--text-primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary { background: var(--sage-accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--sage-dark); }
+    .btn-ghost { background: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary); }
+    .btn-ghost:hover { background: var(--bg-muted); }
+
+    /* Printable A5 Clinic QR Card */
+    .qr-section-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .a5-card {
+      background: #FFFFFF;
+      border: 2px solid var(--sage-border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      max-width: 480px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .a5-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .a5-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .a5-brand {
+      text-align: left;
+    }
+    .a5-brand strong { display: block; font-size: 1.08rem; color: var(--text-primary); line-height: 1.2; }
+    .a5-brand span { font-size: 0.78rem; color: var(--text-secondary); }
+
+    .a5-headline {
+      margin: 10px 0 8px;
+      font-size: 1.18rem;
+      color: var(--sage-dark);
+      line-height: 1.3;
+    }
+
+    .a5-sub {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .qr-frame {
+      display: inline-block;
+      padding: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .qr-frame svg {
+      display: block;
+      width: 212px;
+      height: 212px;
+    }
+
+    .a5-bullets {
+      text-align: left;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      list-style: none;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      color: var(--sage-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .a5-footer-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+      line-height: 1.45;
+    }
+
+    .notice-box {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-dark);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--text-primary); text-decoration: underline; }
+
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* Print A5 Clinic QR Card ONLY */
+    @media print {
+      @page {
+        size: A5 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .container {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      .two-col {
+        display: block;
+      }
+      .print-card-wrap {
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .a5-card {
+        max-width: 100%;
+        width: 100%;
+        min-height: 185mm;
+        border: 1.5pt solid #4B7A66;
+        box-shadow: none;
+        padding: 12mm 10mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .qr-frame svg {
+        width: 58mm;
+        height: 58mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="https://ta1dp.github.io/" class="brand" aria-label="Sakin Döngü — TA1DP">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c4.5-3.5 7-7.4 7-11.2A7 7 0 0 0 5 9.8C5 13.6 7.5 17.5 12 21Z"></path>
+            <path d="M12 13V7"></path>
+            <path d="M9.5 9.5 12 7l2.5 2.5"></path>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Sakin Döngü</span>
+          <span class="brand-sub" data-i18n="brandSub">Klinik &amp; Uzman Bilgi Merkezi</span>
+        </span>
+      </a>
+
+      <nav class="topbar-links" aria-label="Navigasyon">
+        <a class="top-pill" href="sakin-dongu-hesaplayici.html" data-i18n="navCalcTr">Hesaplayıcı (TR)</a>
+        <a class="top-pill" href="sakin-dongu-calculator-en.html" data-i18n="navCalcEn">Calculator (EN)</a>
+        <a class="top-pill" href="sakin-dongu-privacy.html" data-i18n="navPrivacy">Gizlilik Politikası</a>
+        <button type="button" id="langToggleBtn" class="top-pill lang-toggle" aria-label="Dili değiştir">EN / Türkçe</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero no-print">
+      <div class="eyebrow" data-i18n="eyebrow">Kadın Doğum Uzmanları, Ebeler &amp; PKOS Diyetisyenleri İçin</div>
+      <h1 data-i18n="heroTitle">Kadın Doğum Uzmanları, Ebeler ve PKOS Diyetisyenleri İçin Bilgi &amp; Klinik QR Kartı</h1>
+      <p data-i18n="heroDesc">
+        Danışanlarınızın döngü, bazal vücut sıcaklığı (BBT), servikal mukus ve LH şeridi kayıtlarını %100 cihaz içi (çevrimdışı) tutan, muayene öncesi tek tıkla düzenli <strong>Doktor PDF Raporu</strong> üreten ücretsiz Android eşlikçisi.
+      </p>
+    </section>
+
+    <div class="two-col">
+      <!-- SOL SÜTUN: KLİNİK BİLGİ -->
+      <div class="no-print">
+        <section class="card">
+          <h2 data-i18n="privacyHeading">1. Neden Danışan Verileri %100 Cihaz İçi Kalır?</h2>
+          <ul class="info-list">
+            <li data-i18n="priv1"><strong>Bulut veya Hesap Yoktur:</strong> Tüm BBT, regl, LH, mukus ve semptom kayıtları yalnızca hastanın telefonundaki yerel SQLite veritabanında saklanır.</li>
+            <li data-i18n="priv2"><strong>KVKK &amp; GDPR Dostu Tasarım:</strong> Üreme sağlığı verisi geliştirici sunucusuna veya reklam ağlarına (AdMob NPA=1) kesinlikle aktarılmaz.</li>
+            <li data-i18n="priv3"><strong>AES-256-GCM Şifreli Yedek:</strong> Hasta isterse verilerini şifreli <code>.sakinbackup</code> (v2) dosyası olarak yalnızca kendi cihazına kaydeder ve PIN/Biyometrik kilitle korur.</li>
+            <li data-i18n="priv4"><strong>Dinlenme / Kayıp Modu:</strong> Gebelik kaybı veya tedavi molası yaşayan danışanlar tek dokunuşla tüm hatırlatıcıları, değerlendirme istemlerini ve reklamları kapatabilir.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="pdfHeading">2. Tek Tıkla "Doktor PDF Raporu" Neleri İçerir?</h2>
+          <ul class="info-list">
+            <li data-i18n="pdf1"><strong>Çoklu Döngü İstatistikleri:</strong> Geçmiş döngü süreleri, ortalama, en kısa–en uzun yayılım ve düzensiz/PKOS döngü değişkenlik özeti.</li>
+            <li data-i18n="pdf2"><strong>BBT 3/6 Termal Kayma Grafiği:</strong> Örtü çizgisi (coverline) ve ovülasyon sonrası progesteron kaynaklı sıcaklık artışının görsel kanıtı.</li>
+            <li data-i18n="pdf3"><strong>Servikal Mukus &amp; LH Sentezi:</strong> PKOS'ta sık görülen yalancı LH zirvelerini BBT ve mukusla ayırt etmeye yardımcı zaman çizelgesi.</li>
+            <li data-i18n="pdf4"><strong>Belirti &amp; Takviye Uyumu:</strong> Çoklu döngü kramp şiddeti, ruh hali örüntüleri ve 90 günlük folik asit rutini takibi.</li>
+          </ul>
+        </section>
+
+        <aside class="notice-box" role="note" data-i18n="disclaimer">
+          <strong>Klinik Bilgilendirme (Non-SaMD):</strong> Sakin Döngü tıbbi cihaz (SaMD) değildir; tanı, tedavi veya kontrasepsiyon amacıyla kullanılmaz. Hasta tarafından girilen gözlemsel günlük verilerini hekim görüşmesine düzenli özetlemek için tasarlanmıştır.
+        </aside>
+      </div>
+
+      <!-- SAĞ SÜTUN: YAZDIRILABİLİR A5 KLİNİK QR KARTI -->
+      <div class="print-card-wrap">
+        <div class="qr-section-actions no-print">
+          <div>
+            <strong style="font-size:1.02rem;" data-i18n="qrBoxTitle">A5 Klinik QR Kartı (Yazdırılabilir)</strong>
+            <div style="font-size:0.83rem;color:var(--text-secondary);" data-i18n="qrBoxSub">Muayene odası masası veya bekleme alanı için doğrudan A5 olarak yazdırın.</div>
+          </div>
+          <button type="button" class="btn btn-primary" id="printQrBtn" data-i18n="printBtn">
+            A5 QR Kartını Yazdır
+          </button>
+        </div>
+
+        <article class="a5-card" aria-label="Yazdırılabilir A5 Klinik QR Kartı">
+          <div>
+            <div class="a5-header">
+              <span class="a5-logo" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21c4.5-3.5 7-7.4 7-11.2A7 7 0 0 0 5 9.8C5 13.6 7.5 17.5 12 21Z"></path>
+                  <path d="M12 13V7"></path>
+                  <path d="M9.5 9.5 12 7l2.5 2.5"></path>
+                </svg>
+              </span>
+              <div class="a5-brand">
+                <strong>Sakin Döngü</strong>
+                <span>com.sakindongu.app • Android (Google Play)</span>
+              </div>
+            </div>
+
+            <h2 class="a5-headline" data-i18n="cardHeadline">Döngünüzü ve BBT Kayıtlarınızı Güvenle Takip Edin</h2>
+            <p class="a5-sub" data-i18n="cardSub">
+              PKOS ve düzensiz döngülere uyumlu, reklamsız muayene PDF'i üreten ve verilerinizi sunucuya göndermeyen semptotermal döngü günlüğü.
+            </p>
+          </div>
+
+          <div>
+            <div class="qr-frame" id="qrSvgMount" aria-label="Google Play Sakin Döngü QR Kodu"></div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--sage-dark);margin-bottom:12px;" data-i18n="scanLabel">
+              Google Play'den ücretsiz indirmek için kameranızla okutun
+            </div>
+          </div>
+
+          <div>
+            <ul class="a5-bullets">
+              <li data-i18n="cardB1">✓ <strong>%100 Cihaz İçi Gizlilik:</strong> Hesap yok, bulut yok; PIN &amp; biyometrik kilitli.</li>
+              <li data-i18n="cardB2">✓ <strong>Bilimsel Semptotermal Takip:</strong> BBT 3/6 kuralı, mukus, LH şeridi ve 90 gün folik asit.</li>
+              <li data-i18n="cardB3">✓ <strong>1 Tıkla Doktor PDF'i:</strong> Sonraki kontrolünüze özet grafiğinizle gelin.</li>
+            </ul>
+
+            <div class="a5-footer-note" data-i18n="cardFooter">
+              Eğitim ve kişisel takip amaçlıdır; tıbbi cihaz (SaMD) veya doğum kontrol yöntemi değildir.<br />
+              Web araçları: ta1dp.github.io/sakin-dongu-hesaplayici.html
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="footer-inner">
+      <span>© TA1DP • Sakin Döngü (<code>com.sakindongu.app</code>) — Serdar Tunçel</span>
+      <div class="footer-links">
+        <a href="https://ta1dp.github.io/">TA1DP Ana Sayfa</a>
+        <a href="sakin-dongu-hesaplayici.html">Hesaplayıcı (TR)</a>
+        <a href="sakin-dongu-calculator-en.html">Calculator (EN)</a>
+        <a href="sakin-dongu-indir.html">İndirme Hub'ı</a>
+        <a href="sakin-dongu-privacy.html">Gizlilik Politikası</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var TARGET_URL = "https://play.google.com/store/apps/details?id=com.sakindongu.app&referrer=utm_source%3Dclinic_qr%26utm_medium%3Ddoctor_card%26utm_campaign%3Dorganic_clinic";
+
+      // Pure-JS ISO/IEC 18004 QR Code Generator (Version 9-M, 53x53, Byte Mode, Level M)
+      function buildQrSvg(text) {
+        var EXP = new Uint8Array(512);
+        var LOG = new Uint8Array(256);
+        var x = 1;
+        for (var i = 0; i < 255; i++) {
+          EXP[i] = x;
+          EXP[i + 255] = x;
+          LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        function gfMul(a, b) {
+          return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+        }
+        function rsRemainder(data, ecCount) {
+          var poly = [1];
+          for (var i = 0; i < ecCount; i++) {
+            var next = new Array(poly.length + 1).fill(0);
+            for (var j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], EXP[i]);
+            }
+            poly = next;
+          }
+          var res = data.slice().concat(new Array(ecCount).fill(0));
+          for (var i = 0; i < data.length; i++) {
+            var coef = res[i];
+            if (coef !== 0) {
+              for (var j = 0; j < poly.length; j++) {
+                res[i + j] ^= gfMul(poly[j], coef);
+              }
+            }
+          }
+          return res.slice(data.length);
+        }
+
+        var ver = 9, size = 53;
+        var bytes = Array.from(new TextEncoder().encode(text));
+        var bits = [];
+        function pushBits(val, len) {
+          for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        }
+        pushBits(4, 4); // Byte mode
+        pushBits(bytes.length, 8);
+        for (var b = 0; b < bytes.length; b++) pushBits(bytes[b], 8);
+        var maxDataBits = 182 * 8;
+        pushBits(0, Math.min(4, maxDataBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+        var pad = [0xec, 0x11];
+        for (var p = 0; bits.length < maxDataBits; p++) pushBits(pad[p % 2], 8);
+
+        var dataCW = [];
+        for (var i = 0; i < bits.length; i += 8) {
+          var v = 0;
+          for (var k = 0; k < 8; k++) v = (v << 1) | bits[i + k];
+          dataCW.push(v);
+        }
+
+        var blockLens = [36, 36, 36, 37, 37];
+        var dataBlocks = [], ecBlocks = [], off = 0;
+        for (var bi = 0; bi < blockLens.length; bi++) {
+          var blk = dataCW.slice(off, off + blockLens[bi]);
+          off += blockLens[bi];
+          dataBlocks.push(blk);
+          ecBlocks.push(rsRemainder(blk, 22));
+        }
+
+        var finalCW = [];
+        for (var i = 0; i < 37; i++) {
+          for (var b = 0; b < dataBlocks.length; b++) {
+            if (i < dataBlocks[b].length) finalCW.push(dataBlocks[b][i]);
+          }
+        }
+        for (var i = 0; i < 22; i++) {
+          for (var b = 0; b < ecBlocks.length; b++) {
+            finalCW.push(ecBlocks[b][i]);
+          }
+        }
+
+        var allBits = [];
+        for (var i = 0; i < finalCW.length; i++) {
+          for (var k = 7; k >= 0; k--) allBits.push((finalCW[i] >> k) & 1);
+        }
+
+        var grid = Array.from({ length: size }, function () { return new Uint8Array(size); });
+        var isFunc = Array.from({ length: size }, function () { return new Uint8Array(size); });
+
+        function setMod(r, c, val) {
+          grid[r][c] = val ? 1 : 0;
+          isFunc[r][c] = 1;
+        }
+
+        function drawFinder(r0, c0) {
+          for (var dr = -1; dr <= 7; dr++) {
+            for (var dc = -1; dc <= 7; dc++) {
+              var r = r0 + dr, c = c0 + dc;
+              if (r < 0 || r >= size || c < 0 || c >= size) continue;
+              var on = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 &&
+                (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setMod(r, c, on);
+            }
+          }
+        }
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        for (var i = 8; i < size - 8; i++) {
+          setMod(6, i, i % 2 === 0);
+          setMod(i, 6, i % 2 === 0);
+        }
+
+        var align = [6, 26, 46];
+        for (var ai = 0; ai < align.length; ai++) {
+          for (var aj = 0; aj < align.length; aj++) {
+            var ar = align[ai], ac = align[aj];
+            if ((ar === 6 && ac === 6) || (ar === 6 && ac === 46) || (ar === 46 && ac === 6)) continue;
+            for (var dr = -2; dr <= 2; dr++) {
+              for (var dc = -2; dc <= 2; dc++) {
+                setMod(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+              }
+            }
+          }
+        }
+
+        setMod(4 * ver + 9, 8, 1);
+        for (var i = 0; i <= 8; i++) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+        for (var i = 0; i < 8; i++) isFunc[8][size - 1 - i] = 1;
+        for (var i = 0; i < 7; i++) isFunc[size - 1 - i][8] = 1;
+
+        var vRem = ver << 12;
+        for (var i = 17; i >= 12; i--) {
+          if ((vRem >>> i) & 1) vRem ^= (0x1f25 << (i - 12));
+        }
+        var verInfo = (ver << 12) | vRem;
+        for (var i = 0; i < 18; i++) {
+          var vbit = (verInfo >>> i) & 1;
+          var vr = Math.floor(i / 3), vc = size - 11 + (i % 3);
+          setMod(vr, vc, vbit);
+          setMod(vc, vr, vbit);
+        }
+
+        var bitIdx = 0;
+        for (var right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          var upward = ((right + 1) & 2) === 0;
+          for (var vert = 0; vert < size; vert++) {
+            var r = upward ? (size - 1 - vert) : vert;
+            for (var j = 0; j < 2; j++) {
+              var c = right - j;
+              if (!isFunc[r][c]) grid[r][c] = allBits[bitIdx++];
+            }
+          }
+        }
+
+        var maskFn = [
+          function (r, c) { return (r + c) % 2 === 0; },
+          function (r, c) { return r % 2 === 0; },
+          function (r, c) { return c % 3 === 0; },
+          function (r, c) { return (r + c) % 3 === 0; },
+          function (r, c) { return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0; },
+          function (r, c) { return ((r * c) % 2) + ((r * c) % 3) === 0; },
+          function (r, c) { return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0; },
+          function (r, c) { return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0; }
+        ];
+
+        var tlCoords = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+        ];
+        var brCoords = [
+          [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8],
+          [size - 5, 8], [size - 6, 8], [size - 7, 8],
+          [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5],
+          [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]
+        ];
+
+        function applyFormat(g, maskId) {
+          var rem = maskId << 10;
+          for (var i = 14; i >= 10; i--) {
+            if ((rem >>> i) & 1) rem ^= (0x537 << (i - 10));
+          }
+          var fmt = ((maskId << 10) | rem) ^ 0x5412;
+          for (var i = 0; i < 15; i++) {
+            var bit = (fmt >>> (14 - i)) & 1;
+            g[tlCoords[i][0]][tlCoords[i][1]] = bit;
+            g[brCoords[i][0]][brCoords[i][1]] = bit;
+          }
+        }
+
+        function penalty(g) {
+          var score = 0;
+          for (var r = 0; r < size; r++) {
+            var runC = 1, runR = 1;
+            for (var c = 1; c < size; c++) {
+              if (g[r][c] === g[r][c - 1]) runC++; else { if (runC >= 5) score += runC - 2; runC = 1; }
+              if (g[c][r] === g[c - 1][r]) runR++; else { if (runR >= 5) score += runR - 2; runR = 1; }
+            }
+            if (runC >= 5) score += runC - 2;
+            if (runR >= 5) score += runR - 2;
+          }
+          for (var r = 0; r < size - 1; r++) {
+            for (var c = 0; c < size - 1; c++) {
+              var v = g[r][c];
+              if (v === g[r][c + 1] && v === g[r + 1][c] && v === g[r + 1][c + 1]) score += 3;
+            }
+          }
+          var dark = 0;
+          for (var r = 0; r < size; r++) for (var c = 0; c < size; c++) dark += g[r][c];
+          score += Math.floor(Math.abs(dark * 100 / (size * size) - 50) / 5) * 10;
+          return score;
+        }
+
+        var bestScore = Infinity, bestGrid = null;
+        for (var m = 0; m < 8; m++) {
+          var g = grid.map(function (row) { return row.slice(); });
+          for (var r = 0; r < size; r++) {
+            for (var c = 0; c < size; c++) {
+              if (!isFunc[r][c] && maskFn[m](r, c)) g[r][c] ^= 1;
+            }
+          }
+          applyFormat(g, m);
+          var s = penalty(g);
+          if (s < bestScore) { bestScore = s; bestGrid = g; }
+        }
+
+        var quiet = 4;
+        var vb = size + quiet * 2;
+        var pathParts = [];
+        for (var r = 0; r < size; r++) {
+          for (var c = 0; c < size; c++) {
+            if (bestGrid[r][c]) {
+              pathParts.push("M" + (c + quiet) + "," + (r + quiet) + "h1v1h-1z");
+            }
+          }
+        }
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vb + ' ' + vb + '" shape-rendering="crispEdges" role="img" aria-label="Sakin Döngü Google Play QR">' +
+          '<rect width="' + vb + '" height="' + vb + '" fill="#FFFFFF" />' +
+          '<path d="' + pathParts.join("") + '" fill="#1E292B" />' +
+          '</svg>';
+      }
+
+      document.getElementById("qrSvgMount").innerHTML = buildQrSvg(TARGET_URL);
+
+      document.getElementById("printQrBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      // TR / EN Bilingual Toggle
+      var I18N = {
+        tr: {
+          brandSub: "Klinik & Uzman Bilgi Merkezi",
+          navCalcTr: "Hesaplayıcı (TR)",
+          navCalcEn: "Calculator (EN)",
+          navPrivacy: "Gizlilik Politikası",
+          eyebrow: "Kadın Doğum Uzmanları, Ebeler & PKOS Diyetisyenleri İçin",
+          heroTitle: "Kadın Doğum Uzmanları, Ebeler ve PKOS Diyetisyenleri İçin Bilgi & Klinik QR Kartı",
+          heroDesc: "Danışanlarınızın döngü, bazal vücut sıcaklığı (BBT), servikal mukus ve LH şeridi kayıtlarını %100 cihaz içi (çevrimdışı) tutan, muayene öncesi tek tıkla düzenli <strong>Doktor PDF Raporu</strong> üreten ücretsiz Android eşlikçisi.",
+          privacyHeading: "1. Neden Danışan Verileri %100 Cihaz İçi Kalır?",
+          priv1: "<strong>Bulut veya Hesap Yoktur:</strong> Tüm BBT, regl, LH, mukus ve semptom kayıtları yalnızca hastanın telefonundaki yerel SQLite veritabanında saklanır.",
+          priv2: "<strong>KVKK &amp; GDPR Dostu Tasarım:</strong> Üreme sağlığı verisi geliştirici sunucusuna veya reklam ağlarına (AdMob NPA=1) kesinlikle aktarılmaz.",
+          priv3: "<strong>AES-256-GCM Şifreli Yedek:</strong> Hasta isterse verilerini şifreli <code>.sakinbackup</code> (v2) dosyası olarak yalnızca kendi cihazına kaydeder ve PIN/Biyometrik kilitle korur.",
+          priv4: "<strong>Dinlenme / Kayıp Modu:</strong> Gebelik kaybı veya tedavi molası yaşayan danışanlar tek dokunuşla tüm hatırlatıcıları, değerlendirme istemlerini ve reklamları kapatabilir.",
+          pdfHeading: "2. Tek Tıkla \"Doktor PDF Raporu\" Neleri İçerir?",
+          pdf1: "<strong>Çoklu Döngü İstatistikleri:</strong> Geçmiş döngü süreleri, ortalama, en kısa–en uzun yayılım ve düzensiz/PKOS döngü değişkenlik özeti.",
+          pdf2: "<strong>BBT 3/6 Termal Kayma Grafiği:</strong> Örtü çizgisi (coverline) ve ovülasyon sonrası progesteron kaynaklı sıcaklık artışının görsel kanıtı.",
+          pdf3: "<strong>Servikal Mukus &amp; LH Sentezi:</strong> PKOS'ta sık görülen yalancı LH zirvelerini BBT ve mukusla ayırt etmeye yardımcı zaman çizelgesi.",
+          pdf4: "<strong>Belirti &amp; Takviye Uyumu:</strong> Çoklu döngü kramp şiddeti, ruh hali örüntüleri ve 90 günlük folik asit rutini takibi.",
+          disclaimer: "<strong>Klinik Bilgilendirme (Non-SaMD):</strong> Sakin Döngü tıbbi cihaz (SaMD) değildir; tanı, tedavi veya kontrasepsiyon amacıyla kullanılmaz. Hasta tarafından girilen gözlemsel günlük verilerini hekim görüşmesine düzenli özetlemek için tasarlanmıştır.",
+          qrBoxTitle: "A5 Klinik QR Kartı (Yazdırılabilir)",
+          qrBoxSub: "Muayene odası masası veya bekleme alanı için doğrudan A5 olarak yazdırın.",
+          printBtn: "A5 QR Kartını Yazdır",
+          cardHeadline: "Döngünüzü ve BBT Kayıtlarınızı Güvenle Takip Edin",
+          cardSub: "PKOS ve düzensiz döngülere uyumlu, reklamsız muayene PDF'i üreten ve verilerinizi sunucuya göndermeyen semptotermal döngü günlüğü.",
+          scanLabel: "Google Play'den ücretsiz indirmek için kameranızla okutun",
+          cardB1: "✓ <strong>%100 Cihaz İçi Gizlilik:</strong> Hesap yok, bulut yok; PIN &amp; biyometrik kilitli.",
+          cardB2: "✓ <strong>Bilimsel Semptotermal Takip:</strong> BBT 3/6 kuralı, mukus, LH şeridi ve 90 gün folik asit.",
+          cardB3: "✓ <strong>1 Tıkla Doktor PDF'i:</strong> Sonraki kontrolünüze özet grafiğinizle gelin.",
+          cardFooter: "Eğitim ve kişisel takip amaçlıdır; tıbbi cihaz (SaMD) veya doğum kontrol yöntemi değildir.<br />Web araçları: ta1dp.github.io/sakin-dongu-hesaplayici.html"
+        },
+        en: {
+          brandSub: "Clinician &amp; Practice Resource Hub",
+          navCalcTr: "Calculator (TR)",
+          navCalcEn: "Calculator (EN)",
+          navPrivacy: "Privacy Policy",
+          eyebrow: "For OB/GYNs, Midwives &amp; PCOS Dietitians",
+          heroTitle: "Clinician Guide &amp; Printable A5 Clinic QR Card",
+          heroDesc: "A free, 100% offline-first Android companion helping patients log cycles, BBT, cervical mucus, and LH strips privately on-device—and export a structured <strong>Doctor PDF Report</strong> before appointments.",
+          privacyHeading: "1. Why Patient Data Stays 100% On-Device",
+          priv1: "<strong>Zero Cloud or Accounts:</strong> All BBT, period, LH, mucus, and symptom logs stay strictly in the patient's local SQLite database.",
+          priv2: "<strong>GDPR &amp; KVKK Privacy-by-Design:</strong> Reproductive health data is never transmitted to developer servers or ad networks (strict AdMob NPA=1).",
+          priv3: "<strong>AES-256-GCM Encrypted Backup:</strong> Patients can export encrypted <code>.sakinbackup</code> (v2) files locally and lock the app with PIN or biometrics.",
+          priv4: "<strong>Rest &amp; Loss Mode:</strong> Patients navigating pregnancy loss or treatment breaks can silence all reminders, rating prompts, and ads with one tap.",
+          pdfHeading: "2. What the 1-Tap \"Doctor PDF Report\" Includes",
+          pdf1: "<strong>Multi-Cycle Statistics:</strong> Past cycle lengths, mean, min–max spread, and irregularity pattern summary tailored for PCOS consults.",
+          pdf2: "<strong>BBT 3-over-6 Thermal Shift Chart:</strong> Visual coverline and post-ovulatory progesterone temperature shift verification.",
+          pdf3: "<strong>Cervical Mucus &amp; LH Correlation:</strong> Helps distinguish true ovulation from multi-peak LH surges common in PCOS.",
+          pdf4: "<strong>Symptom &amp; Supplement Adherence:</strong> Multi-cycle cramp severity, mood patterns, and 90-day folic acid tracking.",
+          disclaimer: "<strong>Clinical Notice (Non-SaMD):</strong> Sakin Döngü is an observational cycle journal, not a medical device (SaMD), diagnostic tool, or contraception method.",
+          qrBoxTitle: "A5 Clinic QR Card (Print-Ready)",
+          qrBoxSub: "Print directly in A5 format for exam room desks or patient reception areas.",
+          printBtn: "Print A5 QR Card",
+          cardHeadline: "Track Your Cycle &amp; BBT Privately Between Visits",
+          cardSub: "PCOS &amp; irregular-cycle friendly symptothermal journal with 1-tap Doctor PDF export and zero cloud tracking.",
+          scanLabel: "Scan with your phone camera to install free on Google Play",
+          cardB1: "✓ <strong>100% On-Device Privacy:</strong> No account, no cloud; PIN &amp; biometric lock.",
+          cardB2: "✓ <strong>Symptothermal Science:</strong> BBT 3-over-6 rule, mucus, LH strips &amp; 90-day folic acid.",
+          cardB3: "✓ <strong>1-Tap Doctor PDF:</strong> Bring clear cycle charts to your next OB/GYN visit.",
+          cardFooter: "Educational cycle journal only; not a medical device (SaMD) or birth control.<br />Web calculator: ta1dp.github.io/sakin-dongu-calculator-en.html"
+        }
+      };
+
+      var currentLang = "tr";
+      var toggleBtn = document.getElementById("langToggleBtn");
+
+      function applyLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        var dict = I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+        toggleBtn.textContent = lang === "tr" ? "EN / English" : "TR / Türkçe";
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        applyLang(currentLang === "tr" ? "en" : "tr");
+      });
+    })();
+  </script>
+</body>
+</html>
